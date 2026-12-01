@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203';
-import {loadTabModules} from './module-loader.js?v=0.1.382&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.383&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.382';
+const APP_VERSION='v0.1.383';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.382';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.383';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 function updateSelectedExamTitle(){
   const exam=state.exams.find(item=>item.id===state.selectedExam);
   const title=exam?`Quản lý kỳ thi — ${exam.name} (${exam.school_year})`:'Quản lý kỳ thi';
@@ -3283,7 +3283,7 @@ function printRosterChoices(){
  const title=`Danh sách môn lựa chọn${cls?' — lớp '+cls:grade?' — khối '+grade:''}`;
  const w=createPrintFrame();
  const pages=[...groups.entries()].map(([classCode,classRows],pageIndex)=>{const body=classRows.map((c,i)=>{const regs=rosterStudentRegs(c.id),draft=state.rosterDirty.get(String(c.id));const m1=draft?draft.m1:regs.find(r=>Number(r.subject_order)===1)?.subject_code||'',m2=draft?draft.m2:regs.find(r=>Number(r.subject_order)===2)?.subject_code||'';return `<tr><td>${i+1}</td><td>${esc(c.student_code||'')}</td><td>${esc(c.student_name||'')}</td><td>${esc(c.class_code||'')}</td><td>${esc(codeName(m1))}</td><td>${esc(codeName(m2))}</td><td></td></tr>`}).join('');return `<section class="class-page${pageIndex===groups.size-1?' last':''}"><h2>TRƯỜNG THPT LÊ HỒNG PHONG</h2><h3>Danh sách môn lựa chọn — lớp ${esc(classCode)}</h3><p>Kỳ thi: ${esc(examTitle)}</p><table><thead><tr><th>STT</th><th>Mã học sinh</th><th>Họ và tên</th><th>Lớp</th><th>Môn 1</th><th>Môn 2</th><th>Ghi chú</th></tr></thead><tbody>${body}</tbody></table><p class="date">Ngày in: ${new Date().toLocaleDateString('vi-VN')}</p></section>`}).join('');
- w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0}.class-page{min-height:calc(100vh - 16mm);page-break-after:always;break-after:page;break-inside:avoid;page-break-inside:avoid;padding:0}.class-page.last{page-break-after:auto;break-after:auto}h2,h3,p{text-align:center;margin:4px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:9px}th,td{border:1px solid #555;padding:4px;text-align:left;line-height:1.1}th{background:#eee}.date{text-align:right;margin-top:10px}@media screen{body{padding:20px}.class-page{border-bottom:1px dashed #999;margin-bottom:20px;padding-bottom:20px}}@media print{button{display:none}}</style></head><body>${pages}<script>window.onload=()=>window.print()</script></body></html>`);
+ w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0}.class-page{min-height:calc(100vh - 16mm);page-break-after:always;break-after:page;break-inside:avoid;page-break-inside:avoid;padding:0}.class-page.last{page-break-after:auto;break-after:auto}h2,h3,p{text-align:center;margin:4px}h2,h3{font-size:14pt;font-weight:700}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:9px}th,td{border:1px solid #555;padding:4px;text-align:left;line-height:1.1}th{background:#eee;text-align:center;vertical-align:middle;font-weight:700}.date{text-align:right;margin-top:10px}@media screen{body{padding:20px}.class-page{border-bottom:1px dashed #999;margin-bottom:20px;padding-bottom:20px}}@media print{button{display:none}}</style></head><body>${pages}<script>window.onload=()=>window.print()</script></body></html>`);
  w.document.close();
 }
 
