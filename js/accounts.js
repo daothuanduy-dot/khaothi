@@ -1,4 +1,4 @@
-import {SUBJECTS} from './rooming.js?v=0.1.119';
+import {SUBJECTS} from './rooming.js?v=0.1.119&subjectcatalog=386';
 
 export function wireAccounts({state,$,esc,message}){
   let users=[],groups=[],generation=0,busy=false;

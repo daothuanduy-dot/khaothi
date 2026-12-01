@@ -2,7 +2,7 @@ export const SUBJECTS = [
   {code:'N1', name:'Tiếng Anh'},{code:'N2', name:'Tiếng Nga'},
   {code:'N3', name:'Tiếng Pháp'},{code:'N4', name:'Tiếng Trung Quốc'},
   {code:'N5', name:'Tiếng Đức'},{code:'N6', name:'Tiếng Nhật'},
-  {code:'N7', name:'Tiếng Hàn'},{code:'ANH', name:'Tiếng Anh (mã cũ)'},
+  {code:'N7', name:'Tiếng Hàn'},
   {code:'SU', name:'Lịch sử'},
   {code:'DIA', name:'Địa lí'},{code:'KTPL', name:'Giáo dục kinh tế và pháp luật'},
   {code:'LY', name:'Vật lí'},
@@ -15,7 +15,7 @@ export function roomExportRowPositions(headerRow, itemCount) {
   const dataStart=headerRow+1;
   return {dataStart,dataEnd:dataStart+itemCount-1,totalRow:dataStart+itemCount};
 }
-const nameOf = code => ({TOAN:'Toán',VAN:'Ngữ văn',...Object.fromEntries(SUBJECTS.map(s=>[s.code,s.name]))})[String(code||'').toUpperCase()] || String(code||'');
+const nameOf = code => ({TOAN:'Toán',VAN:'Ngữ văn',ANH:'Tiếng Anh',...Object.fromEntries(SUBJECTS.map(s=>[s.code,s.name]))})[String(code||'').toUpperCase()] || String(code||'');
 const normalize = s => String(s||'').normalize('NFC').trim();
 // Vietnamese examination lists are ordered by given name, then middle name,
 // then family name; comparing the display string would order by family name.

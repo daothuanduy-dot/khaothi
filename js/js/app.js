@@ -1,7 +1,7 @@
-import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan,isValidSbd,optimizeElectiveRooms,optimizeMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.147';
+import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan,isValidSbd,optimizeElectiveRooms,optimizeMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.147&subjectcatalog=386';
 import {loadTabModules} from './module-loader.js?v=0.1.149';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.147&absences=149';
-import {wireAccounts} from './accounts.js?v=0.1.147';
+import {wireAccounts} from './accounts.js?v=0.1.147&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.147';
 import {wireRanking} from './ranking.js?v=0.1.147';
 import {wireViolations} from './violations.js?v=0.1.147';
@@ -31,7 +31,7 @@ let schoolStudentsLoading=false;
 let schoolStudentFilterTimer=null;
 const selectedSchoolStudentCodes=new Set();
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const subjectName=code=>{const key=String(code??'').trim().toUpperCase();if(!key)return '';if(key==='ANH')return 'Tiếng Anh (mã cũ)';const all=[{code:'TOAN',name:'Toán'},{code:'VAN',name:'Ngữ văn'},...SUBJECTS];return all.find(s=>String(s.code).toUpperCase()===key)?.name||String(code)};
+const subjectName=code=>{const key=String(code??'').trim().toUpperCase();if(!key)return '';if(key==='ANH')return 'Tiếng Anh';const all=[{code:'TOAN',name:'Toán'},{code:'VAN',name:'Ngữ văn'},...SUBJECTS];return all.find(s=>String(s.code).toUpperCase()===key)?.name||String(code)};
 function candidateClassOptions(candidates,grade){
   return [...new Set((candidates||[])
     .filter(candidate=>String(candidate.grade_code||'').trim()===String(grade||'').trim())
@@ -2111,8 +2111,8 @@ function downloadSubjectTemplate(){
   if(!window.XLSX){message($('subject-message'),'Không tải được thư viện Excel. Hãy kiểm tra kết nối Internet.','error');return}
   const rows=[
     ['Mã DD Bộ GD&ĐT','Họ tên','Môn 1','Môn 2'],
-    ['3156124098','Lưu Minh An','ANH','LY'],
-    ['3151505467','Bùi Ngọc Anh','LY','ANH'],
+    ['3156124098','Lưu Minh An','N1','LY'],
+    ['3151505467','Bùi Ngọc Anh','LY','N1'],
     ['3168060544','Đào Phương Anh','SU','DIA']
   ];
   const ws=window.XLSX.utils.aoa_to_sheet(rows);
@@ -2134,7 +2134,7 @@ function canonicalSubjectCode(value){
   if(key==='ktpl'||key==='gdktpl')return 'KTPL';
   const aliases={
     toan:'TOAN',toanhoc:'TOAN',van:'VAN',nguvan:'VAN',nguvanhoc:'VAN',
-    anh:'N1',tienganh:'N1',english:'N1',
+    anh:'N1',tienganhmacu:'N1',tienganh:'N1',english:'N1',
     tiengnga:'N2',russian:'N2',nga:'N2',
     tiengphap:'N3',french:'N3',phap:'N3',
     tiengtrungquoc:'N4',tiengtrung:'N4',chinese:'N4',trungquoc:'N4',
@@ -2367,7 +2367,7 @@ async function applySubject(){
       targets=targets.map(st=>({candidate_id:st.id,subject_code:selectedCode,subject_order:selectedOrder,subject_type:type}));
     }
     if(!targets.length)throw new Error('Không tìm thấy học sinh phù hợp với phạm vi áp dụng.');
-    const allowed=new Set(['TOAN','VAN','N1','N2','N3','N4','N5','N6','N7','ANH','SU','DIA','KTPL','LY','HOA','SINH','TIN']);
+    const allowed=new Set(['TOAN','VAN','N1','N2','N3','N4','N5','N6','N7','SU','DIA','KTPL','LY','HOA','SINH','TIN']);
     for(const t of targets){
       t.subject_code=canonicalSubjectCode(t.subject_code)||String(t.subject_code||'').trim().toUpperCase();
       if(!allowed.has(t.subject_code))throw new Error(`Mã môn "${t.subject_code}" không nằm trong danh mục CSDL cho phép.`);

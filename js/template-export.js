@@ -1,6 +1,6 @@
 import {inspectSheet,buildTemplatePlan,colIndex,normalized} from './template-export-core.js?v=412';
 import {saveDirectFiles} from './template-direct-write.js?v=414';
-const codes=['TOAN','VAN','LY','HOA','SINH','SU','DIA','KTPL','N1','N2','N3','N4','N5','N6','N7','ANH','TIN','CN','CONGNGHE','GDKT','GDDP','GDQP','GDKTPL'];
+const codes=['TOAN','VAN','LY','HOA','SINH','SU','DIA','KTPL','N1','N2','N3','N4','N5','N6','N7','TIN','CN','CONGNGHE','GDKT','GDDP','GDQP','GDKTPL'];
 export function wireTemplateExport({state,$,esc,message,subjectName}){
  let files=[],mappings=[],plan=null,previewContext='',previewSources='',busy=false,revision=0,directory=null;
  const notify=(s,type='info')=>message($('template-export-message'),s,type);

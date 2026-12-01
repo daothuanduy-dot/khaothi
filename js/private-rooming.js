@@ -1,6 +1,6 @@
 import {optimizeByGroups,validateGroupSbdSequence} from './group-rooming.js?v=158';
 import {applyFixedSubjectSlots,assertElectiveLayoutEditable,normalizeDraftRoomNames,privateRoomEditState} from './elective-layout.js?v=185';
-import {optimizeMandatoryRooms,optimizeElectiveRooms,isValidSbd} from './rooming.js?v=158';
+import {optimizeMandatoryRooms,optimizeElectiveRooms,isValidSbd} from './rooming.js?v=158&subjectcatalog=386';
 
 // Build a complete replacement before changing the preview, so a failed move is atomic.
 export function redistributePrivateRooms(preview,groupText,{selectedIds=[],roomCode,release=false,placements}={}){

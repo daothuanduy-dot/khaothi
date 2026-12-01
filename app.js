@@ -8,10 +8,10 @@ import {numberSubjectCandidates} from './subject-sbd.js?v=182';
 let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
-import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.207&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203';
+import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.207&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
 import {loadTabModules} from './module-loader.js?v=0.1.207&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.207&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203';
-import {wireAccounts} from './accounts.js?v=0.1.207';
+import {wireAccounts} from './accounts.js?v=0.1.207&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.207';
 import {wireRanking} from './ranking.js?v=0.1.207';
 import {wireViolations} from './violations.js?v=0.1.207';
@@ -19,7 +19,7 @@ import {createStudentPicker} from './student-picker.js?v=0.1.207';
 import {wireScoreControl} from './score-control.js?v=0.1.207&absentscores=191&roomlabels=192&amendments=193';
 import {wireClassReport} from './class-report.js?v=0.1.207&classreport=197';
 import {wireTopStudents} from './top-students.js?v=199';
-import {wireTemplateExport} from './template-export.js?v=202';
+import {wireTemplateExport} from './template-export.js?v=202&subjectcatalog=386';
 import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.207&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.207';
@@ -48,7 +48,7 @@ let schoolStudentsLoading=false;
 let schoolStudentFilterTimer=null;
 const selectedSchoolStudentCodes=new Set();
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const subjectName=code=>{const key=String(code??'').trim().toUpperCase();if(!key)return '';if(key==='ANH')return 'Tiếng Anh (mã cũ)';const all=[{code:'TOAN',name:'Toán'},{code:'VAN',name:'Ngữ văn'},...SUBJECTS];return all.find(s=>String(s.code).toUpperCase()===key)?.name||String(code)};
+const subjectName=code=>{const key=String(code??'').trim().toUpperCase();if(!key)return '';if(key==='ANH')return 'Tiếng Anh';const all=[{code:'TOAN',name:'Toán'},{code:'VAN',name:'Ngữ văn'},...SUBJECTS];return all.find(s=>String(s.code).toUpperCase()===key)?.name||String(code)};
 function candidateClassOptions(candidates,grade){
   return [...new Set((candidates||[])
     .filter(candidate=>String(candidate.grade_code||'').trim()===String(grade||'').trim())
@@ -1683,7 +1683,7 @@ async function changePrivateRoom(action){
   const roomCode=action==='create'?$('private-room-name').value.trim():action==='add'?$('private-room-target').value:undefined;
   if((action==='create'||action==='add')&&!roomCode)throw new Error('Hãy nhập tên hoặc chọn phòng riêng.');
   let redistributePrivateRooms;
-  try{({redistributePrivateRooms}=await import('./private-rooming.js?v=185'))}
+  try{({redistributePrivateRooms}=await import('./private-rooming.js?v=185&subjectcatalog=386'))}
   catch(error){throw new Error('Không tải được chức năng phòng riêng. Hãy cập nhật js/private-rooming.js, js/group-rooming.js và js/rooming.js cùng bộ website, rồi tải lại bằng Ctrl+Shift+R. '+(error.message||String(error)))}
   if(state.preview!==preview||preview.finalized||preview.saving||preview.finalizing)return;
   const result=redistributePrivateRooms(preview,roomGroupText(preview.examId),{selectedIds,roomCode,release:action==='release'});
@@ -1719,7 +1719,7 @@ async function importPrivateRoomFile(){
   const headers=window.XLSX.utils.sheet_to_json(sheet,{header:1,defval:''})[0]||[];
   if(!['student_code','phong_rieng'].every(h=>headers.includes(h)))throw new Error('Thiếu cột student_code hoặc phong_rieng. Hãy dùng mẫu Excel phòng riêng.');
   const rows=window.XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
-  const {importPrivateRoomRows}=await import('./private-rooming.js?v=185');
+  const {importPrivateRoomRows}=await import('./private-rooming.js?v=185&subjectcatalog=386');
   if(state.preview!==preview||preview.finalized||preview.saving||preview.finalizing)throw new Error('Phương án đã thay đổi khi đọc tệp, hãy nhập lại.');
   const result=importPrivateRoomRows(preview,roomGroupText(preview.examId),rows);
   preview.options.regularCapacity??=preview.options.capacity;
@@ -1782,7 +1782,7 @@ async function updateRoomPlanCount(event){
   if(!target||count===Number(target.student_count))return;
   preview.saving=true;updateRoomingActions();input.disabled=true;
   try{
-   const {cascadeRoomCount}=await import('./rooming.js?v=161');
+   const {cascadeRoomCount}=await import('./rooming.js?v=161&subjectcatalog=386');
    if(state.preview!==preview)return;
    const text=roomGroupText(preview.examId);
    const normal=preview.result.assignments.filter(a=>!preview.result.rooms.some(r=>r.room_code===a.room_code&&r.is_private));
@@ -2421,8 +2421,8 @@ function downloadSubjectTemplate(){
   if(!window.XLSX){message($('subject-message'),'Không tải được thư viện Excel. Hãy kiểm tra kết nối Internet.','error');return}
   const rows=[
     ['Mã DD Bộ GD&ĐT','Họ tên','Môn 1','Môn 2'],
-    ['3156124098','Lưu Minh An','ANH','LY'],
-    ['3151505467','Bùi Ngọc Anh','LY','ANH'],
+    ['3156124098','Lưu Minh An','N1','LY'],
+    ['3151505467','Bùi Ngọc Anh','LY','N1'],
     ['3168060544','Đào Phương Anh','SU','DIA']
   ];
   const ws=window.XLSX.utils.aoa_to_sheet(rows);
@@ -2444,7 +2444,7 @@ function canonicalSubjectCode(value){
   if(key==='ktpl'||key==='gdktpl')return 'KTPL';
   const aliases={
     toan:'TOAN',toanhoc:'TOAN',van:'VAN',nguvan:'VAN',nguvanhoc:'VAN',
-    anh:'N1',tienganh:'N1',english:'N1',
+    anh:'N1',tienganhmacu:'N1',tienganh:'N1',english:'N1',
     tiengnga:'N2',russian:'N2',nga:'N2',
     tiengphap:'N3',french:'N3',phap:'N3',
     tiengtrungquoc:'N4',tiengtrung:'N4',chinese:'N4',trungquoc:'N4',
@@ -2677,7 +2677,7 @@ async function applySubject(){
       targets=targets.map(st=>({candidate_id:st.id,subject_code:selectedCode,subject_order:selectedOrder,subject_type:type}));
     }
     if(!targets.length)throw new Error('Không tìm thấy học sinh phù hợp với phạm vi áp dụng.');
-    const allowed=new Set(['TOAN','VAN','N1','N2','N3','N4','N5','N6','N7','ANH','SU','DIA','KTPL','LY','HOA','SINH','TIN']);
+    const allowed=new Set(['TOAN','VAN','N1','N2','N3','N4','N5','N6','N7','SU','DIA','KTPL','LY','HOA','SINH','TIN']);
     for(const t of targets){
       t.subject_code=canonicalSubjectCode(t.subject_code)||String(t.subject_code||'').trim().toUpperCase();
       if(!allowed.has(t.subject_code))throw new Error(`Mã môn "${t.subject_code}" không nằm trong danh mục CSDL cho phép.`);
