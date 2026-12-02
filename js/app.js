@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.388&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.389&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.388';
+const APP_VERSION='v0.1.389';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.388';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.389';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
 const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
 let displayedExam=null;
@@ -3372,28 +3372,31 @@ function wire(){ if($('manual-grading-open'))$('manual-grading-open').onclick=as
     if(previewError){message($('global-message'),`Không kiểm kê được kỳ thi: ${previewError.message}`,'error');return;}
     if(document.getElementById('exam-delete-v387-dialog'))return;
     const dialog=document.createElement('dialog');dialog.id='exam-delete-v387-dialog';
-    dialog.style.maxWidth='min(560px,90vw)';
-    dialog.innerHTML='<form><h3>Xác nhận xóa kỳ thi</h3><p data-target></p><p>Toàn bộ dữ liệu nghiệp vụ và lịch sử thuộc kỳ thi sẽ bị xóa vĩnh viễn. Hãy sao lưu trước khi tiếp tục.</p><details><summary>Kiểm kê dữ liệu</summary><pre data-counts style="white-space:pre-wrap;max-height:180px;overflow:auto"></pre></details><p><label>Nhập chính xác tên kỳ thi <input name="name" required autocomplete="off"></label></p><p><label>Mật khẩu tài khoản đang đăng nhập <input name="password" type="password" required autocomplete="current-password"></label></p><p><label><input type="checkbox" name="backup" required> Tôi đã sao lưu và xác nhận xóa vĩnh viễn.</label></p><p role="alert" data-error></p><button type="button" class="btn-secondary" data-cancel>Hủy</button> <button type="submit" class="btn-danger">Xóa vĩnh viễn</button></form>';
+    dialog.setAttribute('aria-labelledby','exam-delete-title');
+    dialog.innerHTML=`<form class="exam-delete-form"><header class="exam-delete-header"><span class="exam-delete-icon" aria-hidden="true">!</span><div><h3 id="exam-delete-title">Xác nhận xóa kỳ thi</h3><p data-target></p></div></header><div class="exam-delete-warning">Toàn bộ dữ liệu và lịch sử nghiệp vụ của kỳ thi sẽ bị xóa vĩnh viễn. Hãy sao lưu trước khi tiếp tục.</div><details><summary>Kiểm kê dữ liệu</summary><pre data-counts></pre><small>Kiểm kê sơ bộ; chưa bao gồm đầy đủ dữ liệu liên kết gián tiếp.</small></details><label class="exam-delete-field">Nhập chính xác tên kỳ thi<input name="name" required autocomplete="off" placeholder="Tên kỳ thi cần xóa"></label><label class="exam-delete-field">Mật khẩu tài khoản đang đăng nhập<input name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></label><label class="exam-delete-check"><input type="checkbox" name="backup" required><span>Tôi đã sao lưu và xác nhận xóa vĩnh viễn.</span></label><p role="alert" data-error></p><footer><button type="button" class="btn-secondary" data-cancel>Hủy bỏ</button><button type="submit" class="btn-danger" disabled>Xóa vĩnh viễn</button></footer></form>`;
     document.body.append(dialog);
     dialog.querySelector('[data-target]').textContent=`${preview.name} (${preview.school_year})`;
     dialog.querySelector('[data-counts]').textContent=Object.entries(preview.counts).filter(([,n])=>n>0).map(([t,n])=>`${t}: ${n}`).join('\n')||'Không có dữ liệu phụ thuộc.';
-    const form=dialog.querySelector('form');let busy=false;
+    const form=dialog.querySelector('form');let busy=false, uncertain=false;
+    const submit=form.querySelector('button[type=submit]');
+    const syncDeleteButton=()=>{submit.disabled=busy||uncertain||form.elements.name.value!==preview.name||!form.elements.password.value||!form.elements.backup.checked;};
+    form.addEventListener('input',syncDeleteButton);form.addEventListener('change',syncDeleteButton);syncDeleteButton();
     dialog.addEventListener('close',()=>{form.elements.password.value='';dialog.remove();});
     dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
     dialog.querySelector('[data-cancel]').onclick=()=>{if(!busy)dialog.close();};
     form.onsubmit=async e=>{
-      e.preventDefault();if(busy)return;
+      e.preventDefault();if(busy||uncertain||submit.disabled)return;
       const err=dialog.querySelector('[data-error]');
       if(form.elements.name.value!==preview.name){err.textContent='Tên kỳ thi không khớp.';return;}
       busy=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);err.textContent='Đang xác thực và xử lý...';
       const password=form.elements.password.value;form.elements.password.value='';
       try{
         const {data,error}=await state.client.functions.invoke('exam-delete-verified',{body:{exam_id:preview.id,name:form.elements.name.value,password,counts:preview.counts}});
-        if(error||!data?.deleted){let detail=data?.error||error?.message||'Không xác định được kết quả.';try{const payload=await error?.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}
+        if(error||!data?.deleted){if(error?.name==='FunctionsFetchError'||error?.name==='FunctionsRelayError'){uncertain=true;throw new Error('Không kết nối được dịch vụ xác thực xóa kỳ thi. Kiểm tra Edge Function trên Supabase và tải lại danh sách kỳ thi.');}let detail=data?.error||error?.message||'Không xác định được kết quả.';try{const payload=await error?.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}
         dialog.close();if(state.selectedExam===preview.id)state.selectedExam=null;
         message($('global-message'),'Đã xóa kỳ thi.','success');await loadExams();
       }catch(error){err.textContent=`${error.message} Hãy tải lại danh sách trước khi thử lại.`;}
-      finally{busy=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);}
+      finally{busy=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);syncDeleteButton();}
     };
     dialog.showModal();
     return;
