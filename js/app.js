@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.386&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.388&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.386';
+const APP_VERSION='v0.1.388';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,8 +141,31 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.386';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.388';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
+const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
+let displayedExam=null;
+function syncExamVisibility(){
+  const id=state.exams.some(e=>e.id===state.selectedExam)?state.selectedExam:null;
+  state.selectedExam=id;
+  for(const key of contextSelects){const el=$(key);if(el){el.value=id||'';el.disabled=true;}}
+  if(displayedExam!==id){
+    displayedExam=id;state.preview=null;state.formData=null;state.candidates=[];state.selectedCandidateIds=[];state.rosterCandidates=[];state.rosterRegs=[];state.rosterDirty.clear();state.absenceRows=[];state.scriptRooms=[];state.scriptFinalizationId=null;
+    settingsRefreshAt.clear();
+    if($('rooming-summary'))clearRoomingPreview();
+    clearSbdRoster();
+  }
+  document.querySelectorAll('#app-screen [data-tab]').forEach(b=>{if(scopedTabs.has(b.dataset.tab))b.classList.toggle('hidden',!id);});
+  document.querySelectorAll('[data-settings-section]').forEach(b=>{if(['settings','score-assignments'].includes(b.dataset.settingsSection))b.classList.toggle('hidden',!id);});
+  for(const key of ['school-student-exam','school-student-enroll']){const el=$(key);if(el)(key==='school-student-exam'?el.closest('label'):el).classList.toggle('hidden',!id);}
+  $('clear-exam-selection')?.classList.toggle('hidden',!id);
+  document.querySelectorAll('[data-manual-exam]').forEach(b=>b.classList.toggle('hidden',b.dataset.manualExam!==id));
+  document.querySelectorAll('[data-select-exam]').forEach(b=>{const active=b.dataset.selectExam===id;b.textContent=active?'Đang chọn':'Chọn kỳ thi';b.setAttribute('aria-pressed',String(active));});
+  if(!id&&document.querySelector('#app-screen [data-tab="settings"].active')&&['settings','score-assignments'].includes(activeSettingsSection))activateSettingsSection('accounts');
+  if(!id&&scopedTabs.has(document.querySelector('#app-screen [data-tab].active')?.dataset.tab))switchTab('exams');
+}
 function updateSelectedExamTitle(){
+  syncExamVisibility();
   const exam=state.exams.find(item=>item.id===state.selectedExam);
   const title=exam?`Quản lý kỳ thi — ${exam.name} (${exam.school_year})`:'Quản lý kỳ thi';
   $('app-title').textContent=title;
@@ -267,24 +290,25 @@ async function enterApp(user){
 async function signOut(){activityMonitor?.stop();const area=$('grader-assigned-area');if(area){area.hidden=true;area.classList.add('hidden')}await state.client?.auth.signOut();state.session=null;state.role=null;state.selectedExam=null;state.preview=null;state.formData=null;updateSelectedExamTitle();$('user-email').textContent='';$('logout-btn').classList.add('hidden');showScreen('login-screen')}
 async function loadExams(){
   const body=$('exam-table-body');
-  body.innerHTML='<tr><td colspan="6" class="empty">Đang tải...</td></tr>';
+  body.innerHTML='<tr><td colspan="4" class="empty">Đang tải...</td></tr>';
   const{data,error}=await state.client.from('exam_sessions')
     .select('id,name,school_year,status,created_at,exam_mode,managing_authority,institution_name,form_exam_title,form_font_family,form_font_size,form_print_settings').order('created_at',{ascending:false});
-  if(error){body.innerHTML=`<tr><td colspan="6" class="empty">${esc(error.message)}</td></tr>`;return}
+  if(error){body.innerHTML=`<tr><td colspan="4" class="empty">${esc(error.message)}</td></tr>`;return}
   state.exams=data||[];
+  if(!state.exams.some(e=>e.id===state.selectedExam))state.selectedExam=null;
   operations?.refreshExamSelectors();
   body.innerHTML='';
-  if(!state.exams.length)body.innerHTML='<tr><td colspan="6" class="empty">Chưa có kỳ thi. Hãy tạo kỳ thi đầu tiên.</td></tr>';
+  if(!state.exams.length)body.innerHTML='<tr><td colspan="4" class="empty">Chưa có kỳ thi. Hãy tạo kỳ thi đầu tiên.</td></tr>';
   for(const exam of state.exams){
     const tr=document.createElement('tr'),mode=exam.exam_mode==='manual'?'Kỳ thi tổ chức thủ công':exam.exam_mode==='choice'?'Kỳ thi lựa chọn':exam.exam_mode==='subject'?'Kỳ thi theo môn':'Kỳ thi mặc định';
-    tr.innerHTML=`<td><b>${esc(exam.name)}</b><br><small>${esc(exam.id)}</small></td><td>${esc(exam.school_year)}</td><td><span class="tag">${mode}</span></td><td><span class="tag">${esc(exam.status)}</span></td><td>${exam.created_at?new Date(exam.created_at).toLocaleDateString('vi-VN'):'—'}</td><td><button class="small-btn" data-select-exam="${esc(exam.id)}">Chọn kỳ thi</button> <button class="small-btn" data-edit-exam="${esc(exam.id)}">Sửa</button> <button class="small-btn" data-delete-exam="${esc(exam.id)}">Xóa</button></td>`;
+    tr.innerHTML=`<td><b>${esc(exam.name)}</b></td><td>${esc(exam.school_year)}</td><td><span class="tag">${mode}</span></td><td><button class="small-btn" data-select-exam="${esc(exam.id)}">Chọn kỳ thi</button> <button class="small-btn" data-edit-exam="${esc(exam.id)}">Sửa</button> <button class="small-btn" data-delete-exam="${esc(exam.id)}">Xóa</button></td>`;
     if(exam.exam_mode==='manual')tr.lastElementChild.insertAdjacentHTML('afterbegin',`<button class="small-btn" data-manual-exam="${esc(exam.id)}">Tổ chức riêng</button> `);
     body.append(tr);
   }
   for(const id of ['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam']){
     const select=$(id),current=select.value;
     select.innerHTML='<option value="">-- Chọn kỳ thi --</option>'+state.exams.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.school_year)})</option>`).join('');
-    select.value=state.selectedExam&&state.exams.some(e=>e.id===state.selectedExam)?state.selectedExam:(current&&state.exams.some(e=>e.id===current)?current:(state.exams.length===1?state.exams[0].id:''));
+    select.value=state.selectedExam||'';
   }
   const previous=$('room-previous-exam');
   if(previous){
@@ -292,7 +316,7 @@ async function loadExams(){
     previous.innerHTML='<option value="">-- Chọn kỳ thi trước --</option>'+state.exams.map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.school_year)})</option>`).join('');
     previous.value=current&&state.exams.some(e=>e.id===current)?current:'';
   }
-  state.selectedExam=$('rooming-exam-select').value||$('subject-exam-select').value||null;
+  
   if($('subject-delete-registrations'))$('subject-delete-registrations').disabled=!$('subject-exam-select').value;
   updateSelectedExamTitle();
   if($('forms-exam').value)await operations?.refreshFormRounds?.($('forms-exam').value)
@@ -303,11 +327,12 @@ function wireExamTableSelection(){
   $('exam-table-body').addEventListener('click',async event=>{
     const button=event.target.closest('[data-select-exam]');
     if(!button)return;
+    if(state.rosterDirty.size&&!confirm('Có thay đổi môn thi chưa lưu. Bạn có muốn chuyển kỳ thi?'))return;
     state.selectedExam=button.dataset.selectExam;
     for(const id of ['rooming-exam-select','subject-exam-select','sbd-exam-select','settings-exam-select','forms-exam','absence-exam','script-exam','school-student-exam'])$(id).value=state.selectedExam;
     const exam=state.exams.find(item=>item.id===state.selectedExam);
-    syncSubjectExamMode();
     updateSelectedExamTitle();
+    syncSubjectExamMode();
     await loadCandidates();
     notifyExamSelected(exam);
   });
@@ -404,7 +429,8 @@ let settingsRefreshAt=new Map();
 let settingsRefreshPending=new Map();
 function activateSettingsSection(section='settings', {force=false}={}){
   const valid=['settings','accounts','teaching','score-assignments'];
-  const selected=valid.includes(section)?section:'settings';
+  if(state.selectedExam&&isManualExam(state.selectedExam)&&section==='settings'){openManualExamWorkspace(state.selectedExam).catch(error=>message($('global-message'),error.message,'error'));section='accounts';}
+  const selected=!state.selectedExam&&['settings','score-assignments'].includes(section)?'accounts':valid.includes(section)?section:'accounts';
   activeSettingsSection=selected;
   const host=document.getElementById('module-settings');
   if(!host)return;
@@ -473,8 +499,9 @@ function organizeAdminModules(){
   for(const name of ['settings','accounts','teaching','score-assignments']){const panel=document.getElementById(`tab-${name}`);if(panel){panel.classList.toggle('hidden',name!=='settings');panel.hidden=name!=='settings';}}
 }
 function switchTab(tab){
+  if(!state.selectedExam&&scopedTabs.has(tab))tab='exams';
   if(tab==='accounts'||tab==='teaching'||tab==='score-assignments'){activeSettingsSection=tab;tab='settings';}
-  if(isManualExam(state.selectedExam)&&['subjects','sbd','rooming','forms','scripts','scores','absences','settings'].includes(tab)){
+  if(isManualExam(state.selectedExam)&&['subjects','sbd','rooming','forms','scripts','scores','absences'].includes(tab)){
     openManualExamWorkspace(state.selectedExam).catch(error=>message($('global-message'),error.message,'error'));return;
   }
   document.querySelectorAll('#app-screen [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
@@ -1032,9 +1059,11 @@ async function loadCandidates(){
   const examId=$('rooming-exam-select').value,body=$('candidate-table-body');
   if(!examId){body.innerHTML='<tr><td colspan="9" class="empty">Chọn hoặc tạo kỳ thi.</td></tr>';state.candidates=[];return}
   try{
-    state.candidates=await selectAllPages(()=>state.client.from('exam_candidates')
+    const candidates=await selectAllPages(()=>state.client.from('exam_candidates')
       .select('id,sbd,student_code,student_name,date_of_birth,gender,ethnicity,grade_code,class_code,is_overage')
       .eq('exam_id',examId).order('grade_code').order('class_code').order('student_name').order('id'));
+    if(state.selectedExam!==examId)return;
+    state.candidates=candidates;
     populateCandidateFilters();
     renderCandidateTable();
   }catch(error){
@@ -3311,7 +3340,7 @@ function syncRosterStatsClass(){const g=$('roster-stats-grade').value;fillSelect
 
 function wire(){ if($('manual-grading-open'))$('manual-grading-open').onclick=async()=>{try{const{openManualGrading}=await import('./manual-exam.js?v=179');await openManualGrading({state})}catch(error){message($('grader-message'),error.message,'error')}}; $('accounts-open-grading').onclick=async()=>{if(state.role!=='admin')return;showScreen('grader-screen');$('grader-back-admin').classList.remove('hidden');try{await operations.enterAsGrader()}catch(e){message($('grader-message'),e.message,'error')}};$('grader-back-admin').onclick=()=>{if(state.role!=='admin')return;showScreen('app-screen');switchTab('accounts')}; $('google-login').onclick=async()=>{const button=$('google-login');button.disabled=true;try{const{error}=await state.client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)throw error}catch(error){message($('login-message'),`Không đăng nhập được bằng Google: ${error?.message||String(error)}`,'error');button.disabled=false}};$('setup-form').addEventListener('submit',async e=>{e.preventDefault();const btn=$('setup-form').querySelector('button[type=submit]');const url=$('supabase-url').value.trim().replace(/\/$/,''),key=$('supabase-key').value.trim();hide($('setup-message'));hide($('login-message'));btn.disabled=true;const old=btn.textContent;btn.textContent='Đang kiểm tra kết nối...';try{await connect(url,key);saveConfig(url,key);await openConnectedApp()}catch(err){showConnectionFailure(err)}finally{btn.disabled=false;btn.textContent=old}});$('clear-config').onclick=()=>{localStorage.removeItem('exam_supabase_url');localStorage.removeItem('exam_supabase_key');$('supabase-url').value='';$('supabase-key').value=''};$('change-config').onclick=()=>{showScreen('setup-screen');const c=readConfig();$('supabase-url').value=c.url;$('supabase-key').value=c.key};$('login-toggle-password').onclick=()=>{const shown=$('login-password').type==='password';$('login-password').type=shown?'text':'password';$('login-toggle-password').textContent=shown?'Ẩn':'Hiện';$('login-toggle-password').setAttribute('aria-pressed',String(shown));$('login-toggle-password').setAttribute('aria-label',shown?'Ẩn mật khẩu':'Hiện mật khẩu')};$('login-form').addEventListener('submit',submitLogin);$('logout-btn').onclick=signOut;document.querySelectorAll('#app-screen [data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('create-exam-form').addEventListener('submit',createExam);$('reload-exams').onclick=loadExams;$('exam-table-body').addEventListener('click',async e=>{
   const manualBtn=e.target.closest('[data-manual-exam]');
-  if(manualBtn){try{await openManualExamWorkspace(manualBtn.dataset.manualExam)}catch(error){message($('global-message'),error.message,'error')}return;}
+  if(manualBtn){if(state.selectedExam!==manualBtn.dataset.manualExam){message($('global-message'),'Hãy chọn kỳ thi trước khi tổ chức riêng.','info');return;}try{await openManualExamWorkspace(manualBtn.dataset.manualExam)}catch(error){message($('global-message'),error.message,'error')}return;}
   const editBtn=e.target.closest('[data-edit-exam]');
   const deleteBtn=e.target.closest('[data-delete-exam]');
   if(editBtn){
@@ -3338,18 +3367,35 @@ function wire(){ if($('manual-grading-open'))$('manual-grading-open').onclick=as
   if(deleteBtn){
     const exam=state.exams.find(x=>x.id===deleteBtn.dataset.deleteExam);
     if(!exam)return;
-    const ok=confirm(`Bạn sắp xóa kỳ thi "${exam.name}" (${exam.school_year}) cùng các dữ liệu không bị ràng buộc bảo vệ. Nếu còn hồ sơ chính thức, điểm/phách hoặc phương án xếp phòng, CSDL sẽ chặn và hiển thị danh sách việc cần làm. Bạn có chắc chắn muốn tiếp tục?`);
-    if(!ok)return;
-    const {data:deleted,error}=await state.client.rpc('exam_delete_exam_cascade',{p_exam_id:exam.id});
-    if(error){
-      message($('global-message'),`Không xoá được kỳ thi: ${error.message}. Không có dữ liệu nào bị xoá.`,'error');
-      $('global-message').style.whiteSpace='pre-line';
-      return;
-    }
-    $('global-message').style.whiteSpace='';
-    if(state.selectedExam===exam.id)state.selectedExam=null;
-    message($('global-message'),'Đã xóa kỳ thi.','success');
-    await loadExams();
+    if(document.getElementById('exam-delete-v387-dialog'))return;
+    const {data:preview,error:previewError}=await state.client.rpc('exam_delete_preview_v387',{p_exam_id:exam.id});
+    if(previewError){message($('global-message'),`Không kiểm kê được kỳ thi: ${previewError.message}`,'error');return;}
+    if(document.getElementById('exam-delete-v387-dialog'))return;
+    const dialog=document.createElement('dialog');dialog.id='exam-delete-v387-dialog';
+    dialog.style.maxWidth='min(560px,90vw)';
+    dialog.innerHTML='<form><h3>Xác nhận xóa kỳ thi</h3><p data-target></p><p>Toàn bộ dữ liệu nghiệp vụ và lịch sử thuộc kỳ thi sẽ bị xóa vĩnh viễn. Hãy sao lưu trước khi tiếp tục.</p><details><summary>Kiểm kê dữ liệu</summary><pre data-counts style="white-space:pre-wrap;max-height:180px;overflow:auto"></pre></details><p><label>Nhập chính xác tên kỳ thi <input name="name" required autocomplete="off"></label></p><p><label>Mật khẩu tài khoản đang đăng nhập <input name="password" type="password" required autocomplete="current-password"></label></p><p><label><input type="checkbox" name="backup" required> Tôi đã sao lưu và xác nhận xóa vĩnh viễn.</label></p><p role="alert" data-error></p><button type="button" class="btn-secondary" data-cancel>Hủy</button> <button type="submit" class="btn-danger">Xóa vĩnh viễn</button></form>';
+    document.body.append(dialog);
+    dialog.querySelector('[data-target]').textContent=`${preview.name} (${preview.school_year})`;
+    dialog.querySelector('[data-counts]').textContent=Object.entries(preview.counts).filter(([,n])=>n>0).map(([t,n])=>`${t}: ${n}`).join('\n')||'Không có dữ liệu phụ thuộc.';
+    const form=dialog.querySelector('form');let busy=false;
+    dialog.addEventListener('close',()=>{form.elements.password.value='';dialog.remove();});
+    dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+    dialog.querySelector('[data-cancel]').onclick=()=>{if(!busy)dialog.close();};
+    form.onsubmit=async e=>{
+      e.preventDefault();if(busy)return;
+      const err=dialog.querySelector('[data-error]');
+      if(form.elements.name.value!==preview.name){err.textContent='Tên kỳ thi không khớp.';return;}
+      busy=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);err.textContent='Đang xác thực và xử lý...';
+      const password=form.elements.password.value;form.elements.password.value='';
+      try{
+        const {data,error}=await state.client.functions.invoke('exam-delete-verified',{body:{exam_id:preview.id,name:form.elements.name.value,password,counts:preview.counts}});
+        if(error||!data?.deleted){let detail=data?.error||error?.message||'Không xác định được kết quả.';try{const payload=await error?.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}
+        dialog.close();if(state.selectedExam===preview.id)state.selectedExam=null;
+        message($('global-message'),'Đã xóa kỳ thi.','success');await loadExams();
+      }catch(error){err.textContent=`${error.message} Hãy tải lại danh sách trước khi thử lại.`;}
+      finally{busy=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);}
+    };
+    dialog.showModal();
     return;
   }
 });$('sbd-exam-select').onchange=()=>{state.selectedExam=$('sbd-exam-select').value||null;updateSelectedExamTitle();notifyExamSelected(state.exams.find(exam=>exam.id===state.selectedExam));$('sbd-message').classList.add('hidden')};$('rooming-exam-select').onchange=()=>{state.selectedExam=$('rooming-exam-select').value||null;updateSelectedExamTitle();notifyExamSelected(state.exams.find(exam=>exam.id===state.selectedExam));state.preview=null;$('save-rooming').disabled=true;$('lock-rooming').disabled=true;loadCandidates()};$('download-csv-template').addEventListener('click',downloadExcelTemplate);$('import-form').addEventListener('submit',importCsv);$('candidate-edit-form').addEventListener('submit',saveCandidate);$('candidate-add-open').onclick=()=>openCandidateModal();$('candidate-cancel-edit').onclick=resetCandidateForm;$('candidate-modal-close').onclick=resetCandidateForm;$('candidate-search').addEventListener('input',renderCandidateTable);$('candidate-grade-filter').onchange=()=>{populateCandidateClassFilter();renderCandidateTable()};$('candidate-class-filter').onchange=renderCandidateTable;$('candidate-clear-filters').onclick=()=>{$('candidate-grade-filter').value='';populateCandidateClassFilter();$('candidate-class-filter').value='';$('candidate-search').value='';renderCandidateTable()};$('candidate-table-body').addEventListener('click',e=>{const edit=e.target.closest('[data-candidate-edit]');if(edit)openCandidateModal(edit.dataset.candidateEdit)});$('candidate-table-body').addEventListener('change',e=>{const box=e.target.closest('[data-candidate-check]');if(box)updateCandidateSelection(box.dataset.candidateCheck,box.checked)});const selectVisible=checked=>{const ids=getFilteredCandidates().map(c=>c.id);const s=new Set(state.selectedCandidateIds||[]);ids.forEach(id=>checked?s.add(id):s.delete(id));state.selectedCandidateIds=[...s];renderCandidateTable()};$('candidate-select-all').onchange=e=>selectVisible(e.target.checked);$('candidate-header-check').onchange=e=>selectVisible(e.target.checked);$('candidate-bulk-delete').onclick=deleteSelectedCandidates;$('download-subject-template').onclick=downloadSubjectTemplate;$('subject-manage-close').onclick=()=>{$('subject-manage-dialog').close();subjectManageContext=null};$('subject-manage-action').onchange=()=>{$('subject-manage-target-wrap').classList.toggle('hidden',$('subject-manage-action').value!=='move')};$('subject-manage-select-all').onclick=()=>document.querySelectorAll('.subject-manage-current-check').forEach(x=>x.checked=true);$('subject-manage-clear').onclick=()=>document.querySelectorAll('.subject-manage-current-check').forEach(x=>x.checked=false);$('subject-manage-add-all').onclick=()=>document.querySelectorAll('.subject-manage-add-check').forEach(x=>x.checked=true);$('subject-manage-add-clear').onclick=()=>document.querySelectorAll('.subject-manage-add-check').forEach(x=>x.checked=false);$('subject-manage-save').onclick=saveSubjectManager;$('subject-config-kind').onchange=()=>syncSubjectExamMode();$('subject-mode').onchange=()=>{$('subject-order-wrap').classList.toggle('hidden',$('subject-mode').value!=='elective')};$('subject-config-kind').dispatchEvent(new Event('change'));$('subject-mode').dispatchEvent(new Event('change'));$('apply-subject').onclick=async()=>{
@@ -3493,6 +3539,8 @@ async function boot(){
   $('login-form').addEventListener('submit',submitLogin);
   $('login-submit').disabled=false;
   wireExamTableSelection();
+  $('clear-exam-selection').onclick=()=>{if(state.rosterDirty.size&&!confirm('Có thay đổi môn thi chưa lưu. Bạn có muốn bỏ chọn?'))return;state.selectedExam=null;updateSelectedExamTitle();switchTab('exams');void loadCandidates();};
+  syncExamVisibility();
   wireTabNavigation();
   startupStep('Hoàn tất','Kết nối Supabase và tải toàn bộ giao diện thành công. Có thể đăng nhập.','success',true);
   try{accounts=wireAccounts({state,$,esc,message})}
