@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.389&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.390&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.389';
+const APP_VERSION='v0.1.390';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -69,7 +69,7 @@ async function selectAllPages(buildQuery,pageSize=500){
     if(page.length<pageSize)return rows;
   }
 }
-function message(el,text,type='info'){el.textContent=text;el.className=`notice notice-${type}`;el.classList.remove('hidden')}
+function message(el,text,type='info'){if(el?.id==='global-message'){window.examGlobalToast(text,type);return;}el.textContent=text;el.className=`notice notice-${type}`;el.classList.remove('hidden')}
 function hide(el){el.classList.add('hidden')}
 function showScreen(name){for(const id of ['setup-screen','login-screen','app-screen','grader-screen'])$(id).classList.toggle('hidden',id!==name)}
 function setConnection(text,ok=false){$('connection-state').textContent=text;$('connection-state').style.background=ok?'#166534':'transparent';$('connection-state').style.color=ok?'white':'#dce8fb'}
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.389';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.390';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
 const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
 let displayedExam=null;
@@ -287,7 +287,7 @@ async function enterApp(user){
   }
   $('logout-btn').classList.remove('hidden');showScreen('app-screen');switchTab('exams');await loadExams();renderSubjects();
 }
-async function signOut(){activityMonitor?.stop();const area=$('grader-assigned-area');if(area){area.hidden=true;area.classList.add('hidden')}await state.client?.auth.signOut();state.session=null;state.role=null;state.selectedExam=null;state.preview=null;state.formData=null;updateSelectedExamTitle();$('user-email').textContent='';$('logout-btn').classList.add('hidden');showScreen('login-screen')}
+async function signOut(){window.clearExamGlobalToast?.();activityMonitor?.stop();const area=$('grader-assigned-area');if(area){area.hidden=true;area.classList.add('hidden')}await state.client?.auth.signOut();state.session=null;state.role=null;state.selectedExam=null;state.preview=null;state.formData=null;updateSelectedExamTitle();$('user-email').textContent='';$('logout-btn').classList.add('hidden');showScreen('login-screen')}
 async function loadExams(){
   const body=$('exam-table-body');
   body.innerHTML='<tr><td colspan="4" class="empty">Đang tải...</td></tr>';
@@ -328,6 +328,7 @@ function wireExamTableSelection(){
     const button=event.target.closest('[data-select-exam]');
     if(!button)return;
     if(state.rosterDirty.size&&!confirm('Có thay đổi môn thi chưa lưu. Bạn có muốn chuyển kỳ thi?'))return;
+    window.clearExamGlobalToast?.();
     state.selectedExam=button.dataset.selectExam;
     for(const id of ['rooming-exam-select','subject-exam-select','sbd-exam-select','settings-exam-select','forms-exam','absence-exam','script-exam','school-student-exam'])$(id).value=state.selectedExam;
     const exam=state.exams.find(item=>item.id===state.selectedExam);
@@ -499,6 +500,7 @@ function organizeAdminModules(){
   for(const name of ['settings','accounts','teaching','score-assignments']){const panel=document.getElementById(`tab-${name}`);if(panel){panel.classList.toggle('hidden',name!=='settings');panel.hidden=name!=='settings';}}
 }
 function switchTab(tab){
+  window.clearExamGlobalToast?.();
   if(!state.selectedExam&&scopedTabs.has(tab))tab='exams';
   if(tab==='accounts'||tab==='teaching'||tab==='score-assignments'){activeSettingsSection=tab;tab='settings';}
   if(isManualExam(state.selectedExam)&&['subjects','sbd','rooming','forms','scripts','scores','absences'].includes(tab)){
