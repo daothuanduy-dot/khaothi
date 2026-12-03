@@ -45,7 +45,7 @@ export function buildTemplatePlan(mappings,sources,{includeAbsent=false,decimals
  for(const m of mappings.filter(m=>m.enabled)){
   const source=sourceMaps.get(m.subject);if(!source)throw new Error(`Chưa tải kết quả môn ${m.subject}.`);
   const stats={file:m.fileName,sheet:m.sheetName,subject:m.subject,target:m.target,writes:0,overwrites:0,skipped:0};summary.push(stats);
-  const issue=(status,row,id,old='',score='')=>{stats.skipped++;issues.push({file:m.fileName,sheet:m.sheetName,subject:m.subject,cell:m.target+row,id,status,old,score});};
+  const issue=(status,row,id,old='',score='')=>{stats.skipped++;issues.push({file:m.fileName,sheet:m.sheetName,subject:m.subject,cell:m.target+row,id,name:String(m.ws[m.nameColumn+row]?.v??source.get(id)?.student_name??''),status,old,score});};
   const idCol=m.idColumn.toUpperCase(),target=m.target.toUpperCase();
   if((m.ws['!merges']||[]).some(r=>colIndex(target)>=r.s.c&&colIndex(target)<=r.e.c&&r.e.r>=Number(m.firstRow)-1))throw new Error(`${m.sheetName}: cột điểm có ô gộp trong vùng học sinh.`);
   for(let row=Number(m.firstRow);row<=m.lastRow;row++){
@@ -58,7 +58,7 @@ export function buildTemplatePlan(mappings,sources,{includeAbsent=false,decimals
    if(!classValue||normalized(classValue)!==normalized(r.class_code)){issue('Sai hoặc thiếu lớp',row,id);continue;}
    covered.add(`${m.subject}|${id}`);
    if(r.is_absent&&!includeAbsent){issue('Bỏ qua môn vắng',row,id);continue;}
-   if(r.total_score==null||r.total_score===''||!Number.isFinite(Number(r.total_score))){issue('Chưa có điểm ghép hợp lệ',row,id);continue;}
+   if(r.total_score==null||r.total_score===''||!Number.isFinite(Number(r.total_score))){issue(r.is_absent?'Chưa đủ điểm kiểm tra bù':r.mcq_missing&&r.essay_missing?'Thiếu điểm trắc nghiệm và tự luận':r.mcq_missing?'Thiếu điểm trắc nghiệm':r.essay_missing?'Thiếu điểm tự luận':'Chưa có điểm ghép hợp lệ',row,id);continue;}
    let score=Number(r.total_score);if(score<0){issue('Điểm âm không hợp lệ',row,id);continue;}
    if(decimals!=='keep'){const d=Number(decimals);if(![0,1,2,3].includes(d))throw new Error('Số chữ số thập phân không hợp lệ.');score=Math.round((score+Number.EPSILON)*10**d)/10**d;}
    const address=target+row,old=m.ws[address];
@@ -71,7 +71,7 @@ export function buildTemplatePlan(mappings,sources,{includeAbsent=false,decimals
    writes.push({fileIndex:m.fileIndex,sheetName:m.sheetName,address,score,old:old?.v??'',id,subject:m.subject,overwrite:hasValue});stats.writes++;if(hasValue)stats.overwrites++;
   }
  }
- for(const [code,map] of sourceMaps)for(const [id,r] of map)if(r&&r.total_score!=null&&!covered.has(`${code}|${id}`))issues.push({file:'',sheet:'',subject:code,id,cell:'',status:'Kết quả nguồn chưa đối chiếu được với mẫu',score:r.total_score,old:''});
+ for(const [code,map] of sourceMaps)for(const [id,r] of map)if(r&&r.total_score!=null&&!covered.has(`${code}|${id}`))issues.push({file:'',sheet:'',subject:code,id,name:r.student_name,cell:'',status:'Kết quả nguồn chưa đối chiếu được với mẫu',score:r.total_score,old:''});
  return {writes,issues,summary};
 }
 

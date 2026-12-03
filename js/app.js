@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.391&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.392&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -20,13 +20,13 @@ import {createStudentPicker} from './student-picker.js?v=0.1.212';
 import {wireScoreControl} from './score-control.js?v=0.1.212&absentscores=191&roomlabels=192&amendments=193';
 import {wireClassReport} from './class-report.js?v=0.1.304&classreport=304';
 import {wireTopStudents} from './top-students.js?v=199';
-import {wireTemplateExport} from './template-export.js?v=263&subjectcatalog=386';
+import {wireTemplateExport} from './template-export.js?v=392&subjectcatalog=386';
 import {wireScoreAuditExport} from './score-audit-export.js?v=0.1.402';
 import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.391';
+const APP_VERSION='v0.1.392';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.391';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.392';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
 const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
 let displayedExam=null;
@@ -796,6 +796,16 @@ async function saveSchoolStudent(event){
   const button=$('school-student-save');
   button.disabled=true;
   try{
+    const original=id?schoolStudents.find(x=>x.id===id):null;
+    if(id&&!original)throw new Error('Hãy tải lại danh sách học sinh.');
+    if(original&&original.student_code!==student.student_code){
+      if(Object.keys(student).some(k=>k!=='student_code'&&String(student[k]??'')!==String(original[k]??'')))throw new Error('Hãy lưu riêng thay đổi mã định danh, sau đó sửa các thông tin khác.');
+      if(!confirm(`Đính chính mã ${original.student_code} thành ${student.student_code} và đồng bộ hồ sơ kỳ thi?`))return;
+      const {error}=await state.client.rpc('exam_correct_student_code_v392',{p_origin:'school',p_id:id,p_exam_id:null,p_old_code:original.student_code,p_new_code:student.student_code});
+      if(error)throw error;
+      selectedSchoolStudentCodes.delete(schoolStudentSelectionKey(original.student_code));
+      closeSchoolStudentForm();await loadSchoolStudents();message($('school-student-message'),'Đã đồng bộ mã định danh.','success');return;
+    }
     const query=id
       ?state.client.from('school_students').update(student).eq('id',id).select('id').maybeSingle()
       :state.client.from('school_students').insert(student).select('id').single();
@@ -1176,6 +1186,15 @@ async function saveCandidate(event){
   if(!payload.student_code||!payload.student_name||!payload.grade_code||!payload.class_code){message($('candidate-form-message'),'Mã định danh, họ tên, khối và lớp là bắt buộc.','error');return}
   try{
     let result;
+    const original=id?(state.candidates||[]).find(x=>x.id===id):null;
+    if(id&&!original)throw new Error('Hãy tải lại hồ sơ thí sinh.');
+    if(original&&original.student_code!==payload.student_code){
+      if(Object.keys(payload).some(k=>!['student_code','exam_id'].includes(k)&&String(payload[k]??'')!==String(original[k]??'')))throw new Error('Hãy lưu riêng thay đổi mã định danh, sau đó sửa các thông tin khác.');
+      if(!confirm(`Đính chính mã ${original.student_code} thành ${payload.student_code} và đồng bộ danh sách trường?`))return;
+      const {error}=await state.client.rpc('exam_correct_student_code_v392',{p_origin:'candidate',p_id:id,p_exam_id:examId,p_old_code:original.student_code,p_new_code:payload.student_code});
+      if(error)throw error;
+      resetCandidateForm();await loadCandidates();message($('candidate-form-message'),'Đã đồng bộ mã định danh.','success');return;
+    }
     if(id)result=await state.client.from('exam_candidates').update({student_name:payload.student_name,grade_code:payload.grade_code,
       date_of_birth:payload.date_of_birth,gender:payload.gender,ethnicity:payload.ethnicity,class_code:payload.class_code}).eq('id',id).eq('exam_id',examId);
     else result=await state.client.from('exam_candidates').insert({...payload,sbd:null,elective_1:null,elective_2:null});

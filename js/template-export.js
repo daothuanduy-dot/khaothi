@@ -1,4 +1,4 @@
-import {inspectSheet,buildTemplatePlan,colIndex,normalized} from './template-export-core.js?v=412';
+import {inspectSheet,buildTemplatePlan,colIndex,normalized} from './template-export-core.js?v=392';
 import {saveDirectFiles} from './template-direct-write.js?v=414';
 const codes=['TOAN','VAN','LY','HOA','SINH','SU','DIA','KTPL','N1','N2','N3','N4','N5','N6','N7','TIN','CN','CONGNGHE','GDKT','GDDP','GDQP','GDKTPL'];
 export function wireTemplateExport({state,$,esc,message,subjectName}){
@@ -96,7 +96,7 @@ export function wireTemplateExport({state,$,esc,message,subjectName}){
   }
   const captured=context(),sources=await getSources();if(captured!==context())return;
   plan=buildTemplatePlan(mappings,sources,settings());previewContext=captured;previewSources=JSON.stringify(sources);
-  $('template-export-preview').innerHTML=`<p><b>${plan.writes.length} ô dự kiến ghi</b> (trong đó ${plan.writes.filter(w=>w.overwrite).length} ô ghi đè điểm cũ); ${plan.issues.length} mục giữ nguyên/cần đối chiếu. Không sửa tiêu đề, dữ liệu học sinh hoặc các cột khác. Điểm nguồn là điểm chính thức sau xử lý vi phạm, có xét điểm phúc khảo hiện hành; không lọc theo môn lựa chọn.</p>`+table(['Tệp','Sheet','Môn','Cột','Sẽ ghi','Ghi đè','Giữ nguyên / lỗi'],plan.summary.map(s=>[s.file,s.sheet,s.subject,s.target,s.writes,s.overwrites,s.skipped]))+`<h4>Chi tiết ô sẽ ghi (tối đa 200 dòng hiển thị)</h4>`+table(['Tệp','Sheet','Ô','Mã định danh','Điểm cũ','Điểm mới','Thao tác'],plan.writes.slice(0,200).map(w=>[files[w.fileIndex].path,w.sheetName,w.address,w.id,w.old,w.score,w.overwrite?'Ghi đè':'Ghi ô trống']))+`<h4>Đối chiếu (đầy đủ, giữ nguyên các mục bị chặn)</h4>`+table(['Tệp','Sheet','Môn','Ô','Mã','Trạng thái'],plan.issues.map(i=>[i.file,i.sheet,i.subject,i.cell,i.id,i.status]));
+  $('template-export-preview').innerHTML=`<p><b>${plan.writes.length} ô dự kiến ghi</b> (trong đó ${plan.writes.filter(w=>w.overwrite).length} ô ghi đè điểm cũ); ${plan.issues.length} mục giữ nguyên/cần đối chiếu. Không sửa tiêu đề, dữ liệu học sinh hoặc các cột khác. Điểm nguồn là điểm chính thức sau xử lý vi phạm, có xét điểm phúc khảo hiện hành; không lọc theo môn lựa chọn.</p>`+table(['Tệp','Sheet','Môn','Cột','Sẽ ghi','Ghi đè','Giữ nguyên / lỗi'],plan.summary.map(s=>[s.file,s.sheet,s.subject,s.target,s.writes,s.overwrites,s.skipped]))+`<h4>Chi tiết ô sẽ ghi (tối đa 200 dòng hiển thị)</h4>`+table(['Tệp','Sheet','Ô','Mã định danh','Điểm cũ','Điểm mới','Thao tác'],plan.writes.slice(0,200).map(w=>[files[w.fileIndex].path,w.sheetName,w.address,w.id,w.old,w.score,w.overwrite?'Ghi đè':'Ghi ô trống']))+`<h4>Đối chiếu (đầy đủ, giữ nguyên các mục bị chặn)</h4>`+table(['Tệp','Sheet','Môn','Ô','Mã','Họ tên','Trạng thái'],plan.issues.map(i=>[i.file,i.sheet,i.subject,i.cell,i.id,i.name||'',i.status]));
   notify('Xem trước hoàn tất. Chỉ các ô hợp lệ trong danh sách sẽ được ghi; các dòng lỗi/không khớp được giữ nguyên. Chưa ghi vào tệp.');
  }
  async function write(){
