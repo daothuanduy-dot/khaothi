@@ -372,3 +372,10 @@ Kế thừa giao diện G1-01 đã được xác nhận. Hồ sơ là phạm vi 
 - Giao diện dùng “Chức năng”, “Đợt chấm”, “Môn thi”, “Nhóm chấm”; không dùng “Hồ sơ chấm”. Giữ Bright Education đã duyệt.
 - Kế thừa môn theo lớp/đăng ký học sinh; số liệu dự kiến chưa phải danh sách phân nhóm đã chốt. Không tự suy diễn nhóm khi thiếu hình thức; dữ liệu cũ giữ ID và đánh dấu chưa phân loại.
 - OMR không thay đổi bảng kết quả kỳ thi hiện hành khi cài đặt, nâng cấp, nhận dạng/chấm thử. Chỉ đồng bộ ở G6 sau xem trước, duyệt và xác nhận; mặc định bổ sung điểm còn thiếu, bảo vệ phúc khảo/công bố/vi phạm. Kiểm tra trước/sau migration và hồi quy trên staging.
+
+
+## G1-02C1 – Quản lý vòng đời đợt chấm độc lập
+- Đợt chấm độc lập: thêm, sửa, xóa; môn và nhóm độc lập tương tự.
+- Chỉ quản trị; xem trước phạm vi xóa, xác nhận XÓA, kiểm tra fingerprint trong giao dịch. Lưu nhật ký độc lập.
+- Không sửa bảng nghiệp vụ khảo thí; không xóa kỳ thi, điểm, tài khoản hoặc mẫu dùng chung. Bản này chưa cho phép xóa đợt liên kết.
+- Chặn xóa khi schema OMR có bảng mới chưa được kiểm kê. Danh sách học sinh, phân quyền cán bộ và che mã hóa tiếp tục ở G1-02C2.
