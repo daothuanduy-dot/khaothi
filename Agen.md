@@ -366,3 +366,9 @@ Các chức năng khác không vì vậy được coi là đã hoàn thành. Xem
 
 ## OMR Web — G1-02A (v0.1.394-omr.2a)
 Kế thừa giao diện G1-01 đã được xác nhận. Hồ sơ là phạm vi thống nhất kết quả; một hồ sơ liên kết kỳ thi/môn (đích TN thông thường, chưa hỗ trợ định tuyến thành phần linh hoạt), hoặc độc lập. Phiên chính và đợt ban đầu được tạo cùng hồ sơ; đợt bổ sung ghi lý do, không ghi điểm. Mọi đợt thuộc cùng phạm vi kết quả, không phân biệt điểm khi sử dụng chính thức sau này. G1-02A chỉ quản trị metadata qua RPC, chưa phân quyền cán bộ; schema nội bộ không cấp quyền trực tiếp. Không tác động dữ liệu điểm; chưa kích hoạt nhận dạng/chấm/đồng bộ. Cần nghiệm thu migration trên staging trước khi dùng thật. G1-02B/C tiếp tục sửa/lưu trữ hồ sơ, nhiều phiên, phân công và bảo mật theo phạm vi.
+
+## OMR G1-02B — Đợt chấm, môn thi và nhóm chấm
+- Đợt chấm tương ứng một kỳ thi/kỳ kiểm tra hoặc đợt độc lập; nhiều môn, mỗi môn nhiều nhóm sử dụng bộ đề/đáp án riêng. Mã đề chỉ có ý nghĩa trong nhóm và phiên bản đáp án. Các lần tiếp nhận bổ sung thuộc nhóm, kết quả cuối cùng tổng hợp theo môn, không tính trùng học sinh.
+- Giao diện dùng “Chức năng”, “Đợt chấm”, “Môn thi”, “Nhóm chấm”; không dùng “Hồ sơ chấm”. Giữ Bright Education đã duyệt.
+- Kế thừa môn theo lớp/đăng ký học sinh; số liệu dự kiến chưa phải danh sách phân nhóm đã chốt. Không tự suy diễn nhóm khi thiếu hình thức; dữ liệu cũ giữ ID và đánh dấu chưa phân loại.
+- OMR không thay đổi bảng kết quả kỳ thi hiện hành khi cài đặt, nâng cấp, nhận dạng/chấm thử. Chỉ đồng bộ ở G6 sau xem trước, duyệt và xác nhận; mặc định bổ sung điểm còn thiếu, bảo vệ phúc khảo/công bố/vi phạm. Kiểm tra trước/sau migration và hồi quy trên staging.
