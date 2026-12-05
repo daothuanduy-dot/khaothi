@@ -356,3 +356,13 @@ Các yêu cầu được lưu để triển khai theo từng phần. Ngày 2026-
 yêu cầu triển khai ngay hai biểu mẫu ở mục 15; phần này đã sửa mã và kiểm thử.
 Các chức năng khác không vì vậy được coi là đã hoàn thành. Xem
 [project_status.md](./project_status.md) để biết trạng thái và giới hạn kiểm chứng.
+
+## Phân hệ Chấm trắc nghiệm Web — G1-01 (v0.1.393-omr.1)
+- Tab OMR độc lập với kỳ thi chung. Hai chế độ: theo kỳ thi/môn thi hoặc độc lập; không tự đồng bộ phiên độc lập.
+- Hồ sơ có nhiều phiên và đợt bổ sung; chấm bài mới, hợp nhất điểm có hiệu lực, không ghi đè điểm cũ tự động. Kiểm tra bù theo nghiệp vụ hiện hành. Bảo vệ phúc khảo, thành phần khác, vi phạm và công bố.
+- Bright Education: xanh dương #2563EB, xanh ngọc #0E7490, cam điểm nhấn #D97706; CSS riêng, icon nhất quán, bố cục responsive. Nghiệm thu trực quan bằng ảnh render thực tế và kiểm thử nghiệp vụ.
+- G1-01 chỉ khung giao diện quản trị; chưa lưu hồ sơ, nhận dạng, chấm, phân công hoặc đồng bộ. Cán bộ không được cấp quyền OMR qua UI trước khi G1-02 có RPC phân quyền. Không sửa SQL hiện hành.
+- Tham chiếu docs/OMR_SPECIFICATION.md và docs/OMR_UI_VISUAL_CONTRACT.md.
+
+## OMR Web — G1-02A (v0.1.394-omr.2a)
+Kế thừa giao diện G1-01 đã được xác nhận. Hồ sơ là phạm vi thống nhất kết quả; một hồ sơ liên kết kỳ thi/môn (đích TN thông thường, chưa hỗ trợ định tuyến thành phần linh hoạt), hoặc độc lập. Phiên chính và đợt ban đầu được tạo cùng hồ sơ; đợt bổ sung ghi lý do, không ghi điểm. Mọi đợt thuộc cùng phạm vi kết quả, không phân biệt điểm khi sử dụng chính thức sau này. G1-02A chỉ quản trị metadata qua RPC, chưa phân quyền cán bộ; schema nội bộ không cấp quyền trực tiếp. Không tác động dữ liệu điểm; chưa kích hoạt nhận dạng/chấm/đồng bộ. Cần nghiệm thu migration trên staging trước khi dùng thật. G1-02B/C tiếp tục sửa/lưu trữ hồ sơ, nhiều phiên, phân công và bảo mật theo phạm vi.

@@ -182,7 +182,7 @@
 </style></head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">KT</div><div><div class="brand-heading"><strong>HỆ THỐNG KHẢO THÍ</strong><span id="app-version" class="version-inline">v0.1.392</span></div><small>THPT Lê Hồng Phong · Hải Phòng</small></div></div>
+    <div class="brand"><div class="brand-mark">KT</div><div><div class="brand-heading"><strong>HỆ THỐNG KHẢO THÍ</strong><span id="app-version" class="version-inline">v0.1.394-omr.2a</span></div><small>THPT Lê Hồng Phong · Hải Phòng</small></div></div>
     <div class="top-actions"><div id="exam-visit-widget" role="status" aria-label="Thống kê truy cập" title="Thống kê truy cập"><div class="visit-line"><span><i class="visit-dot" aria-hidden="true"></i>Trực tuyến</span><b data-visit-online>—</b></div><div class="visit-line"><span>Lượt truy cập</span><b data-visit-total>—</b></div></div><span id="connection-state" class="status-pill">Không kết nối</span><span id="user-email" class="teacher-identity" aria-label="Thông tin người đăng nhập"></span><button id="logout-btn" class="btn btn-light hidden">Đăng xuất</button></div>
   </header>
   <main class="container">
@@ -218,7 +218,7 @@
 
     <section id="app-screen" class="hidden">
       <div class="welcome-row"><div><div class="eyebrow">BẢNG ĐIỀU KHIỂN</div><h1 id="app-title">Quản lý kỳ thi</h1><p>Quản lý kỳ thi, đăng ký môn lựa chọn và phương án xếp phòng.</p></div><button id="reload-exams" class="btn btn-light">Làm mới</button></div>
-      <nav class="tabs" aria-label="Chức năng"><button class="tab active" data-tab="exams">Kỳ thi</button><button class="tab" data-tab="school-students">DS học sinh</button><button class="tab" data-tab="candidates">Hồ sơ thí sinh</button><button class="tab" data-tab="subjects">Môn thi</button><button class="tab" data-tab="sbd">Quản lý SBD</button><button class="tab" data-tab="rooming">Xếp phòng thi</button><button class="tab" data-tab="forms">Biểu mẫu và Thống kê</button><button class="tab" data-tab="absences">Vắng / Vi phạm</button><button class="tab" data-tab="scripts">Quản lý phách</button><button class="tab" data-tab="scores">Tổng hợp điểm</button><button class="tab" data-tab="settings">Cấu hình</button></nav>
+      <nav class="tabs" aria-label="Chức năng"><button class="tab active" data-tab="exams">Kỳ thi</button><button class="tab" data-tab="school-students">DS học sinh</button><button class="tab" data-tab="candidates">Hồ sơ thí sinh</button><button class="tab" data-tab="subjects">Môn thi</button><button class="tab" data-tab="sbd">Quản lý SBD</button><button class="tab" data-tab="rooming">Xếp phòng thi</button><button class="tab" data-tab="forms">Biểu mẫu và Thống kê</button><button class="tab" data-tab="absences">Vắng / Vi phạm</button><button class="tab" data-tab="scripts">Quản lý phách</button><button class="tab" data-tab="scores">Tổng hợp điểm</button><button class="tab" data-tab="omr">Chấm trắc nghiệm</button><button class="tab" data-tab="settings">Cấu hình</button></nav>
       <div id="global-message" hidden aria-hidden="true"></div>
 <section id="activity-monitor-panel" class="panel" style="margin:14px 0" aria-label="Giám sát hoạt động hệ thống">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>Giám sát hoạt động hệ thống</strong><p class="hint" style="margin:4px 0">Số liệu từ các phiên đã cập nhật lên v0.1.273; không thay thế kiểm tra thao tác chưa lưu.</p></div><button id="activity-monitor-refresh" class="btn btn-light" type="button">Làm mới</button></div>
@@ -247,6 +247,7 @@
 
             <div class="tab-module hidden" id="module-scores" data-module="scores"></div>
 
+            <div class="tab-module hidden" id="module-omr" data-module="omr"><div id="omr-admin-host"></div></div>
             <div class="tab-module hidden" id="module-settings" data-module="settings"></div>
             <div class="tab-module hidden" id="module-accounts" data-module="accounts"></div>
             <div class="tab-module hidden" id="module-teaching" data-module="teaching"></div>
@@ -314,7 +315,7 @@
   <!-- Legacy compatibility marker retained for older static checks: js/app.js?v=0.1.90. -->
   <!-- Cache-buster must match the current application version so GitHub Pages does not reuse old JavaScript. -->
     <script type="module" src="./js/visit-counter.js?v=0.1.310"></script>
-  <script id="app-entry" type="module" src="./js/app.js?v=0.1.392&connection=373&choice=153&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202&cleanprint=197&subjectplan=203&scriptrooms=203&mcqguard=238&repairguard=272&scoreaudit=402" data-previous-src="js/app.js?v=0.1.128"></script>
+  <script id="app-entry" type="module" src="./js/app.js?v=0.1.394-omr.2a&connection=373&choice=153&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202&cleanprint=197&subjectplan=203&scriptrooms=203&mcqguard=238&repairguard=272&scoreaudit=402" data-previous-src="js/app.js?v=0.1.128"></script>
   <script>
     (() => {
       let toastTimer;
