@@ -406,3 +406,9 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Không tự đổi hoặc gộp nhóm cũ; cùng môn nhưng khác đề/đáp án/biểu điểm thì tách nhóm.
 - Danh sách theo môn hiển thị tiến độ; dấu — khi chưa có dữ liệu. Chưa lưu phân nhóm từng học sinh; không coi nhãn mặc định là phân công đã chốt.
 - Bảo toàn kết quả khảo thí; không sửa các bảng điểm.
+
+
+### OMR v0.1.394-omr.2c.2b.2
+- Nhóm duy nhất chưa phân loại hiển thị Nhóm chung, không đổi ID hoặc tên lưu trữ. Danh mục ngoại ngữ lấy theo js/rooming.js (N1–N7).
+- Danh sách độc lập nhập tập trung theo đợt, môn dự thi tham chiếu ID môn OMR; Excel 2+2 hoặc khai báo môn dự thi linh hoạt. Không sửa kỳ thi gốc.
+- Chưa lưu phân nhóm từng học sinh, chưa cho chấm/đồng bộ.
