@@ -387,3 +387,10 @@ Hiển thị toàn bộ môn trong đợt chấm, số nhóm, mở và (chấm �
 
 ### G1-02C2a – Danh sách tham chiếu theo môn
 RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với subject, không suy diễn nhóm chấm hoặc phòng thi. Hiển thị vắng và SBD thiếu/trùng; không tự gán kiểm tra bù. Chưa lưu danh sách độc lập hoặc chốt phân nhóm. Không thêm bảng để giữ tương thích xóa hiện hành.
+
+
+### OMR G1-02C2b.1
+- Loại đợt và kỳ thi liên kết chọn ngay trong biểu mẫu tạo đợt; năm học độc lập được lưu riêng.
+- Đợt độc lập mới tự khởi tạo danh mục 9 môn OMR chuẩn theo lựa chọn; Toán bắt buộc trong mô hình 2+2; Văn không chấm OMR. Đợt linh hoạt có thể chọn tập con.
+- Đợt liên kết lấy môn thực tế có cấu hình trắc nghiệm và đối tượng dự thi; không tạo Văn. Giữ nguyên môn cũ, không tự ánh xạ tên tùy biến.
+- Chưa triển khai lưu danh sách học sinh độc lập hoặc chốt nhóm; không ghi dữ liệu khảo thí.

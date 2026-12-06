@@ -1,5 +1,5 @@
 <section class="omr-shell" aria-label="Chấm trắc nghiệm">
-  <header class="omr-heading"><div class="omr-brand-icon" data-icon="scan"></div><div><div class="omr-kicker">PHÂN HỆ KHẢO THÍ</div><h2>Chấm trắc nghiệm</h2><p>Quản lý nhận dạng, kiểm dò và kết quả bài thi</p></div><span class="omr-stage">G1-02C1 · Đợt chấm</span></header>
+  <header class="omr-heading"><div class="omr-brand-icon" data-icon="scan"></div><div><div class="omr-kicker">PHÂN HỆ KHẢO THÍ</div><h2>Chấm trắc nghiệm</h2><p>Quản lý nhận dạng, kiểm dò và kết quả bài thi</p></div></header>
   <div class="omr-section-title"><h3>Phương thức chấm</h3><p>Chọn phạm vi làm việc riêng, không phụ thuộc kỳ thi đang chọn trên hệ thống.</p></div>
   <div class="omr-modes" role="group" aria-label="Phương thức chấm">
     <button type="button" class="omr-mode" data-mode="linked" aria-pressed="false"><span class="omr-mode-icon" data-icon="school"></span><span class="omr-mode-copy"><strong>Chấm theo kỳ thi</strong><small>Liên kết kỳ thi, môn thi và danh sách thí sinh.</small><span class="omr-mode-action">Chọn kỳ thi <span aria-hidden="true">→</span></span></span><span class="omr-radio" aria-hidden="true"></span></button>
@@ -11,8 +11,10 @@
   <section class="omr-scopes omr-context" data-scopes aria-label="Đợt chấm">
     <div class="omr-section-title"><h3>Quản lý đợt chấm</h3><p>Quản lý môn thi, nhóm chấm và các lần tiếp nhận bài.</p></div>
     <div class="omr-scope-stats"><div><small>Tổng đợt chấm</small><strong data-count-all>—</strong></div><div><small>Theo kỳ thi</small><strong data-count-linked>—</strong></div><div><small>Độc lập</small><strong data-count-independent>—</strong></div></div>
+    <div class="omr-fields omr-create-fields"><label>Loại đợt chấm<select data-create-mode><option value="independent">Chấm độc lập</option><option value="linked">Chấm theo kỳ thi</option></select></label><label data-create-year-label>Năm học<input data-create-year maxlength="9" placeholder="2026-2027"></label><label data-create-exam-label hidden>Kỳ thi liên kết<select data-create-exam></select></label></div>
+    <div data-create-catalog class="omr-catalog"><strong>Môn chấm tự động</strong><p>Toán là môn bắt buộc; Ngữ văn là môn tự luận, không chấm OMR. Chọn các môn áp dụng cho đợt chấm.</p><div data-catalog-items class="omr-catalog-grid"></div></div>
     <div class="omr-scope-toolbar"><label>Tên đợt chấm<input data-scope-name maxlength="150" placeholder="Ví dụ: Kiểm tra cuối học kỳ I"></label><button type="button" class="omr-action omr-primary" data-scope-create>+ Tạo đợt chấm</button></div>
-    <p>Phương thức và kỳ thi lấy từ lựa chọn ở đầu trang.</p>
+    
     <p role="status" data-scope-notice></p>
     <div class="omr-scope-toolbar"><label>Tìm kiếm<input data-scope-search placeholder="Tên đợt chấm hoặc kỳ thi"></label><label>Phạm vi<select data-scope-filter><option value="all">Tất cả</option><option value="linked">Theo kỳ thi</option><option value="independent">Độc lập</option></select></label><button type="button" class="omr-action" data-scope-refresh>Tải lại</button></div>
     <div data-scope-list></div><div data-scope-detail hidden></div>
