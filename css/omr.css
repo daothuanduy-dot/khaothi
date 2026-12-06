@@ -19,3 +19,6 @@
 
 /* Campaign creation catalog */
 .omr-shell .omr-catalog{border:1px solid var(--omr-line);border-radius:12px;background:#f8fafc;padding:14px;margin-top:12px}.omr-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.omr-shell label.omr-catalog-item{display:flex;flex-direction:row;align-items:center;gap:8px;background:white;padding:8px;border:1px solid var(--omr-line);border-radius:8px;font-weight:500}.omr-shell .omr-catalog-item input{width:18px;height:18px;flex:none;accent-color:#2563eb}.omr-subject-kind{display:block;color:#475569;font-size:12px;margin-top:3px}.omr-create-fields{margin-top:14px}@media(max-width:850px){.omr-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.omr-catalog-grid{grid-template-columns:1fr}}
+
+/* G1-02C2b.1b: keep progress table scroll local */
+.omr-shell .omr-roster-table{min-width:980px}.omr-shell .omr-roster-table td:nth-child(n+6):nth-child(-n+9){color:#64748b}

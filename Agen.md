@@ -399,3 +399,10 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 ## OMR 2c.2b.1a – Danh mục môn liên kết
 - Môn và danh sách dự thi kế thừa từ đăng ký/cấu hình lớp; không bắt buộc cấu hình điểm để xem danh sách. Loại VAN và môn xác định tự luận. Không giới hạn danh mục liên kết 9 môn. Thiếu cấu hình điểm chỉ được đối chiếu, không đồng bộ điểm.
 - Cập nhật từ kỳ thi chỉ bổ sung môn còn thiếu, không xóa/đổi nhóm hoặc thay đổi dữ liệu khảo thí. Hình thức chưa xác định giữ chưa phân loại.
+
+
+### OMR – Nhóm chấm theo bộ đề (v0.1.394-omr.2c.2b.1b)
+- Hình thức thi chỉ tham khảo, không bắt buộc phân loại. Môn mới mặc định một Nhóm chung.
+- Không tự đổi hoặc gộp nhóm cũ; cùng môn nhưng khác đề/đáp án/biểu điểm thì tách nhóm.
+- Danh sách theo môn hiển thị tiến độ; dấu — khi chưa có dữ liệu. Chưa lưu phân nhóm từng học sinh; không coi nhãn mặc định là phân công đã chốt.
+- Bảo toàn kết quả khảo thí; không sửa các bảng điểm.
