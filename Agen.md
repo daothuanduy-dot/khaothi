@@ -394,3 +394,8 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Đợt độc lập mới tự khởi tạo danh mục 9 môn OMR chuẩn theo lựa chọn; Toán bắt buộc trong mô hình 2+2; Văn không chấm OMR. Đợt linh hoạt có thể chọn tập con.
 - Đợt liên kết lấy môn thực tế có cấu hình trắc nghiệm và đối tượng dự thi; không tạo Văn. Giữ nguyên môn cũ, không tự ánh xạ tên tùy biến.
 - Chưa triển khai lưu danh sách học sinh độc lập hoặc chốt nhóm; không ghi dữ liệu khảo thí.
+
+
+## OMR 2c.2b.1a – Danh mục môn liên kết
+- Môn và danh sách dự thi kế thừa từ đăng ký/cấu hình lớp; không bắt buộc cấu hình điểm để xem danh sách. Loại VAN và môn xác định tự luận. Không giới hạn danh mục liên kết 9 môn. Thiếu cấu hình điểm chỉ được đối chiếu, không đồng bộ điểm.
+- Cập nhật từ kỳ thi chỉ bổ sung môn còn thiếu, không xóa/đổi nhóm hoặc thay đổi dữ liệu khảo thí. Hình thức chưa xác định giữ chưa phân loại.
