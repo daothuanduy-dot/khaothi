@@ -379,3 +379,7 @@ Kế thừa giao diện G1-01 đã được xác nhận. Hồ sơ là phạm vi 
 - Chỉ quản trị; xem trước phạm vi xóa, xác nhận XÓA, kiểm tra fingerprint trong giao dịch. Lưu nhật ký độc lập.
 - Không sửa bảng nghiệp vụ khảo thí; không xóa kỳ thi, điểm, tài khoản hoặc mẫu dùng chung. Bản này chưa cho phép xóa đợt liên kết.
 - Chặn xóa khi schema OMR có bảng mới chưa được kiểm kê. Danh sách học sinh, phân quyền cán bộ và che mã hóa tiếp tục ở G1-02C2.
+
+
+### OMR v0.1.394-omr.2c.1a – Danh sách môn thi
+Hiển thị toàn bộ môn trong đợt chấm, số nhóm, mở và (chấm độc lập) sửa/xóa theo từng dòng. Tái sử dụng RPC G1-02B và G1-02C1 fix01; không sửa CSDL khảo thí.
