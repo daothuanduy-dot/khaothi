@@ -412,3 +412,7 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Nhóm duy nhất chưa phân loại hiển thị Nhóm chung, không đổi ID hoặc tên lưu trữ. Danh mục ngoại ngữ lấy theo js/rooming.js (N1–N7).
 - Danh sách độc lập nhập tập trung theo đợt, môn dự thi tham chiếu ID môn OMR; Excel 2+2 hoặc khai báo môn dự thi linh hoạt. Không sửa kỳ thi gốc.
 - Chưa lưu phân nhóm từng học sinh, chưa cho chấm/đồng bộ.
+
+
+### OMR 2c.2b.2a – Mã môn Excel
+- Chuẩn hóa mã môn Excel theo danh mục khảo thí, ánh xạ tên cũ KS12 sang mã chuẩn ở giao diện; giữ nguyên UUID và mã lưu trữ. Không tự gộp môn trùng mã chuẩn; từ chối xuất/nhập mơ hồ. Môn tùy chỉnh chưa nhận diện giữ nguyên mã.
