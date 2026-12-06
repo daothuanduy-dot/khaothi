@@ -383,3 +383,7 @@ Kế thừa giao diện G1-01 đã được xác nhận. Hồ sơ là phạm vi 
 
 ### OMR v0.1.394-omr.2c.1a – Danh sách môn thi
 Hiển thị toàn bộ môn trong đợt chấm, số nhóm, mở và (chấm độc lập) sửa/xóa theo từng dòng. Tái sử dụng RPC G1-02B và G1-02C1 fix01; không sửa CSDL khảo thí.
+
+
+### G1-02C2a – Danh sách tham chiếu theo môn
+RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với subject, không suy diễn nhóm chấm hoặc phòng thi. Hiển thị vắng và SBD thiếu/trùng; không tự gán kiểm tra bù. Chưa lưu danh sách độc lập hoặc chốt phân nhóm. Không thêm bảng để giữ tương thích xóa hiện hành.
