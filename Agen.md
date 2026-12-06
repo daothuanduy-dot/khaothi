@@ -416,3 +416,9 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 
 ### OMR 2c.2b.2a – Mã môn Excel
 - Chuẩn hóa mã môn Excel theo danh mục khảo thí, ánh xạ tên cũ KS12 sang mã chuẩn ở giao diện; giữ nguyên UUID và mã lưu trữ. Không tự gộp môn trùng mã chuẩn; từ chối xuất/nhập mơ hồ. Môn tùy chỉnh chưa nhận diện giữ nguyên mã.
+
+
+### OMR 0.1.394-omr.2c.2b.2b — Danh mục ngoại ngữ và mẫu nhập
+- Cho phép N1–N7 trong đợt độc lập; mặc định vẫn chọn 9 môn như trước. Không tự thêm vào đợt cũ.
+- File mẫu gồm Danh sach (trống), Mon thi (đầy đủ mã và trạng thái), Huong dan, Vi du. Không nhập dữ liệu ví dụ.
+- Phân biệt môn chưa có trong đợt, mã không hợp lệ và mã trùng. Không thay đổi mã/ID cũ hoặc dữ liệu khảo thí.
