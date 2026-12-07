@@ -484,3 +484,8 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - SBD 10 hàng theo số chữ số; mã đề 3/4 cột; I 4 cột; II 4x2; III 12x4 với 43 vị trí hợp lệ theo cấu trúc hiện hành.
 - Không sửa mẫu đã lưu tự động, không thay đổi SQL, không kích hoạt chấm. Giữ hướng ảnh và giao diện cuộn nội bộ.
 - Kiểm thử DI chỉ là đếm ứng viên trên vùng tham chiếu chưa căn chỉnh, không phải tỷ lệ đúng. Cần ảnh gốc và tọa độ đối chứng để nghiệm thu.
+
+
+### v0.1.394-omr.2c.4h (07/12/2026) – tâm ô in
+- Tìm đường viền đa hướng trước khi dựng lưới; tinh chỉnh mỗi tâm theo bán kính chung, không dựa vào trọng tâm nét tô. Kiểm tra hàng/cột ngoài lưới và không cho phép ghi đè điều kiện complete. Giữ nguyên thuật toán mốc.
+- Kiểm thử ảnh PL.13: 598/602 tâm ứng viên, 19/20 khối hoàn chỉnh; khối II câu 3 còn thiếu 4 ô, cần đối chiếu. Chưa đo sai số với tọa độ chuẩn độc lập; không kích hoạt chấm điểm.

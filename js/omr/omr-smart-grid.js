@@ -52,33 +52,35 @@ function fitAxis(obs,key,n,lo,hi){
 }
 // Search for circular boundary evidence near a lattice slot, including faint rings
 // and solid disks. Compare inner and outer samples; reject isolated digits/lines.
-function localRing(im,x,y,pitch,size){
- const {w,h,gray}=im,rad=Math.max(2,size/2),range=Math.max(1,Math.min(5,Math.round(pitch*.18))),sample=(x,y)=>{const X=Math.round(x),Y=Math.round(y);return X>=0&&X<w&&Y>=0&&Y<h?gray[Y*w+X]:255};
- let best=null;for(let oy=-range;oy<=range;oy++)for(let ox=-range;ox<=range;ox++)for(let rr=Math.max(2,Math.floor(rad*.7));rr<=Math.ceil(rad*1.25);rr++){
- const cx=x+ox,cy=y+oy;if(cx-rr<0||cy-rr<0||cx+rr>=w||cy+rr>=h)continue;
- let hits=0,sum=0;const sectors=[];for(let k=0;k<16;k++){const a=k*Math.PI/8,dx=Math.cos(a),dy=Math.sin(a),outside=(sample(cx+dx*(rr+2),cy+dy*(rr+2))+sample(cx+dx*(rr+3),cy+dy*(rr+3)))/2,inside=Math.min(sample(cx+dx*rr,cy+dy*rr),sample(cx+dx*(rr-1),cy+dy*(rr-1)));const v=outside-inside;sectors.push(v);if(v>=12)hits++;sum+=Math.max(0,Math.min(80,v));}
- if(hits<11||[0,1,2,3].some(q=>sectors.slice(q*4,q*4+4).filter(v=>v>=12).length<2))continue;const score=sum/16+hits*1.5-Math.hypot(ox,oy)*2-Math.abs(rr-rad)*2;
- if(!best||score>best.score)best={x:cx,y:cy,score};}
- return best&&best.score>=29?best:null;
+// Fit the printed outline, not the centroid of the student's ink. Use one
+// common radius per region and symmetric radial evidence at each slot.
+const rays=Array.from({length:24},(_,i)=>[Math.cos(i*Math.PI/12),Math.sin(i*Math.PI/12)]);
+function ringFit(im,x,y,pitch,radius=null,range=null,relaxed=false){
+ const {w,h,gray}=im;const sample=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y;if(X<0||Y<0||X+1>=w||Y+1>=h)return 255;const i=Y*w+X;return (1-v)*((1-u)*gray[i]+u*gray[i+1])+v*((1-u)*gray[i+w]+u*gray[i+w+1]);};
+ const step=.75,R=range??Math.min(5,pitch*.17),lo=radius?radius*.80:pitch*.20,hi=radius?radius*1.20:pitch*.43;let best=null;
+ for(let oy=-R;oy<=R+.001;oy+=step)for(let ox=-R;ox<=R+.001;ox+=step)for(let rr=Math.max(2,lo);rr<=hi;rr+=.65){
+ const cx=x+ox,cy=y+oy;if(cx-rr-3<0||cy-rr-3<0||cx+rr+3>=w||cy+rr+3>=h)continue;
+ const vals=rays.map(([dx,dy])=>{const at=d=>sample(cx+dx*d,cy+dy*d);return (at(rr+2)+at(rr+3))/2-Math.min(at(rr-.65),at(rr),at(rr+.65));});
+ const hits=vals.filter(v=>v>=7).length,opp=vals.slice(0,12).filter((v,i)=>v>=7&&vals[i+12]>=7).length;
+ if(hits<(relaxed?14:17)||opp<(relaxed?4:6)||[0,1,2,3].some(q=>vals.slice(q*6,q*6+6).filter(v=>v>=7).length<(relaxed?2:3)))continue;
+ const cap=vals.map(v=>Math.max(-12,Math.min(36,v)));const score=cap.reduce((a,b)=>a+b,0)/24+hits*.7+opp*.7-Math.hypot(ox,oy)*1.8-(radius?Math.abs(rr-radius)*2:0);
+ if(!best||score>best.score)best={x:cx,y:cy,radius:rr,score,hits};
+ }return best&&best.score>=(relaxed?18:23)?best:null;
 }
 export function findGrid(im,rect,rows,cols,kind){
  const expected=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(kind==='part3'&&((r===0&&c!==0)||(r===1&&(c===0||c===3))))continue;expected.push([r,c]);}
  const x0=Math.min(rect[0],rect[2]),y0=Math.min(rect[1],rect[3]),x1=Math.max(rect[0],rect[2]),y1=Math.max(rect[1],rect[3]);const pitch=Math.min((x1-x0)/cols,(y1-y0)/rows),fail=reason=>({centers:[],expected:expected.length,complete:false,reason});if(pitch<4)return fail('Vùng quá nhỏ');
- const obs=bubbleObservations(im,[x0,y0,x1,y1],pitch);if(obs.length<Math.max(2,expected.length*.4)||obs.length>expected.length*8)return fail('Không đủ ứng viên hoặc vùng chứa quá nhiều chi tiết');
- const xs=fitAxis(obs,'x',cols,x0,x1),ys=fitAxis(obs,'y',rows,y0,y1);if(!xs||!ys)return fail('Không xác định được hàng/cột');const dx=cols>1?xs[1]-xs[0]:pitch,dy=rows>1?ys[1]-ys[0]:pitch;
- const centers=[],missing=[],review=[],used=new Set();let ambiguous=0;const matched=[];
- for(const [r,c] of expected){const a=obs.map((p,i)=>({p,i,d:Math.hypot((p.x-xs[c])/dx,(p.y-ys[r])/dy)})).filter(z=>z.d<.29&&!used.has(z.i)).sort((a,b)=>a.d-b.d);if(!a.length){missing.push([r,c,xs[c],ys[r]]);continue;}if(a[1]&&a[1].d-a[0].d<.09&&dist(a[0].p,a[1].p)>pitch*.14){ambiguous++;missing.push([r,c,xs[c],ys[r]]);continue;}const {p,i}=a[0];used.add(i);matched.push({r,c,p});}
- const size=matched.length?med(matched.map(z=>z.p.size)):0;for(const {r,c,p} of matched){if(p.size<size*.55||p.size>size*1.65){ambiguous++;missing.push([r,c,xs[c],ys[r]]);continue;}centers.push([r,c,p.x,p.y]);}
- // Off-lattice marks are typically printed labels or specks. Only count extra
- // plausible bubbles in the fitted grid vicinity; never invent missing centers.
- // A second pass checks the original pixels at unassigned lattice slots.
- // Do not use an interpolated coordinate without local boundary evidence.
- if(size>0&&centers.length>=expected.length*.55){for(let i=missing.length-1;i>=0;i--){const [r,c,x,y]=missing[i];const p=localRing(im,x,y,pitch,size);if(p&&!centers.some(q=>Math.hypot(q[2]-p.x,q[3]-p.y)<pitch*.5)){centers.push([r,c,p.x,p.y]);review.push([r,c,p.x,p.y]);missing.splice(i,1);}}}
- centers.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- const extra=obs.filter((p,i)=>!used.has(i)&&p.size>=size*.8&&p.size<=size*1.3&&p.support>=3&&expected.some(([r,c])=>Math.hypot((p.x-xs[c])/dx,(p.y-ys[r])/dy)<.4)&&!centers.some(q=>Math.hypot(q[2]-p.x,q[3]-p.y)<pitch*.22)).length;
- return {centers,missing,review,expected:expected.length,extra,ambiguous,complete:centers.length===expected.length&&!extra&&!ambiguous,reason:''};
+ const raw=bubbleObservations(im,[x0,y0,x1,y1],pitch);if(raw.length>expected.length*8)return fail('Vùng chứa quá nhiều chi tiết');
+ const obs=raw.flatMap(p=>{const q=ringFit(im,p.x,p.y,pitch,null,Math.min(2.5,pitch*.10));return q?[{...p,...q}]:[]});
+ if(obs.length<Math.max(2,expected.length*.4))return fail('Không đủ đường viền ô tròn');
+ const xs=fitAxis(obs,'x',cols,x0,x1),ys=fitAxis(obs,'y',rows,y0,y1);if(!xs||!ys)return fail('Không xác định được hàng/cột');const dx=cols>1?xs[1]-xs[0]:pitch,dy=rows>1?ys[1]-ys[0]:pitch,step=Math.min(dx,dy),radius=med(obs.map(p=>p.radius));
+ const centers=[],missing=[],review=[];
+ for(const [r,c] of expected){const x=xs[c],y=ys[r],p=ringFit(im,x,y,step,radius,Math.min(5,step*.20))||ringFit(im,x,y,step,radius,Math.min(2,step*.08),true);if(!p||centers.some(q=>Math.hypot(q[2]-p.x,q[3]-p.y)<step*.55)){missing.push([r,c,x,y]);continue;}centers.push([r,c,p.x,p.y]);if(p.hits<21||Math.hypot(p.x-x,p.y-y)>step*.12)review.push([r,c,p.x,p.y]);}
+ // Reject evidence of an additional genuine row or column inside the selection.
+ let extra=0;const outside=(x,y)=>x-radius>=x0&&x+radius<=x1&&y-radius>=y0&&y+radius<=y1;for(const y of [ys[0]-dy,ys.at(-1)+dy]){const n=xs.filter(x=>outside(x,y)&&ringFit(im,x,y,step,radius,2)).length;if(n>=Math.max(1,Math.ceil(cols*.6)))extra+=n;}for(const x of [xs[0]-dx,xs.at(-1)+dx]){const n=ys.filter(y=>outside(x,y)&&ringFit(im,x,y,step,radius,2)).length;if(n>=Math.max(1,Math.ceil(rows*.6)))extra+=n;}
+ return {centers,missing,review,expected:expected.length,extra,ambiguous:0,complete:centers.length===expected.length&&!extra,reason:extra?'Phát hiện hàng/cột ô tô ngoài lưới':''};
 }
-export function snapBubble(im,p,r){const cs=unique(thresholds.flatMap(t=>components(im,[p[0]-r,p[1]-r,p[0]+r,p[1]+r],t).filter(c=>c.w>=4&&c.h>=4&&c.w<=r*1.25&&c.h<=r*1.25&&c.w/c.h>.65&&c.w/c.h<1.55&&c.fill>.12))).map(c=>({...c,d:Math.hypot(c.x-p[0],c.y-p[1])})).sort((a,b)=>a.d-b.d);return cs[0]&&cs[0].d<r*.65&&(!cs[1]||cs[1].d-cs[0].d>3)?cs[0]:null;}
+export function snapBubble(im,p,r){return ringFit(im,p[0],p[1],r*1.5,null,Math.min(5,r*.5));}
 // Map four ordered corresponding points; reject singular or mirrored geometry.
 export function homography(src,dst){if(src.length!==4||dst.length!==4)throw Error('Cần đủ 4 mốc');const convex=p=>p.map((a,i)=>{const b=p[(i+1)%4],c=p[(i+2)%4];return (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);}).every(v=>v>0);if(!convex(src)||!convex(dst))throw Error('Mốc không đúng thứ tự hoặc hình học không hợp lệ');const a=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];a.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);}for(let j=0;j<8;j++){let k=j;for(let i=j+1;i<8;i++)if(Math.abs(a[i][j])>Math.abs(a[k][j]))k=i;[a[k],a[j]]=[a[j],a[k]];const d=a[j][j];if(Math.abs(d)<1e-9)throw Error('Mốc suy biến');for(let m=j;m<9;m++)a[j][m]/=d;for(let i=0;i<8;i++){if(i===j)continue;const z=a[i][j];for(let m=j;m<9;m++)a[i][m]-=z*a[j][m];}}const h=a.map(r=>r[8]);return p=>{const [x,y]=p,d=h[6]*x+h[7]*y+1;if(!Number.isFinite(d)||Math.abs(d)<1e-6)throw Error('Phép biến đổi không hợp lệ');return [(h[0]*x+h[1]*y+h[2])/d,(h[3]*x+h[4]*y+h[5])/d];};}
 export function markerRecord(im,p){const [x,y,X,Y]=p.rect;const patch=[];for(let j=y;j<Y;j++){const row=[];for(let i=x;i<X;i++)row.push(im.gray[j*im.w+i]);patch.push(row);}return {rect:[Math.max(0,x-5),Math.max(0,y-5),Math.min(im.w,X+5),Math.min(im.h,Y+5)],point:[p.x,p.y],patch};}
