@@ -1,0 +1,10 @@
+// Durable per-user, per-campaign/subject queue. Never fall back to RAM.
+export async function openOutbox(namespace){
+ const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('omr-outbox-v1',1);r.onupgradeneeded=()=>{const s=r.result.createObjectStore('jobs',{keyPath:'seq',autoIncrement:true});s.createIndex('namespace','namespace')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Kho lưu tạm đang bị khóa'))});
+ const run=(mode,fn)=>new Promise((resolve,reject)=>{const t=db.transaction('jobs',mode),s=t.objectStore('jobs');let value;try{fn(s,v=>value=v)}catch(e){t.abort();reject(e)}t.oncomplete=()=>resolve(value);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Không lưu được hàng đợi'))});
+ return {enqueue:job=>run('readwrite',(s,done)=>{const r=s.add({...job,namespace});r.onsuccess=()=>done(r.result)}),count:()=>run('readonly',(s,done)=>{const r=s.index('namespace').count(namespace);r.onsuccess=()=>done(r.result)}),peek:()=>run('readonly',(s,done)=>{const r=s.index('namespace').openCursor(IDBKeyRange.only(namespace));const out=[];let bytes=0;r.onsuccess=()=>{const c=r.result;if(!c||out.length>=4){done(out);return}const n=c.value.data.file?.size||0;if(out.length&&bytes+n>6*1024*1024){done(out);return}out.push(c.value);bytes+=n;c.continue()}}),get:seq=>run('readonly',(s,done)=>{const r=s.get(seq);r.onsuccess=()=>done(r.result?.namespace===namespace?r.result:null)}),ack:ids=>run('readwrite',(s,done)=>{for(const id of ids)s.delete(id);done(true)}),close:()=>db.close()};
+}
+// Serialize queue consumers across tabs. Server epoch independently fences stale writes.
+export async function drainOutbox(queue,send,{onAck=()=>{},shouldStop=()=>false}={}){
+ let total=0;while(!shouldStop()){const jobs=await queue.peek();if(!jobs.length)break;const result=await send(jobs);if(!Array.isArray(result)||result.length!==jobs.length||result.some((r,i)=>r.id!==jobs[i].id||!Number.isInteger(r.revision)))throw Error('Máy chủ chưa xác nhận đủ lô');await queue.ack(jobs.map(j=>j.seq));total+=jobs.length;await onAck(jobs,result)}return total;
+}

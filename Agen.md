@@ -568,3 +568,12 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 
 ### 2c.5b.2 – Tối ưu nhận dạng
 - Chồng lấp xử lý ảnh tiếp theo và lưu ảnh hiện tại, tối đa một ảnh chờ. Chỉ xác nhận sau RPC; lỗi lưu dừng, không ghi tiếp. Giữ nguyên ngưỡng nhận dạng, lịch sử và dữ liệu khảo thí.
+
+
+### 2c.5b.3 – Hàng đợi nhận dạng độc lập, xóa kết quả có lưu vết
+- Nút **Chọn thư mục bài thi** thay cho nhãn trình duyệt Chọn tệp; lấy ảnh trong thư mục con.
+- Mặc định nhận dạng xong mới tự lưu CSDL; tùy chọn lưu song song hoặc lưu thủ công. Lưu tạm IndexedDB theo tài khoản/đợt/môn; không chờ RPC trong vòng lặp mặc định. Tối đa 4 bản ghi/lô, giới hạn kích thước lô; chỉ xác nhận sau ACK; giữ hàng đợi lỗi.
+- Tiến độ nhận dạng riêng tiến độ lưu (số bản ghi, gồm thông tin lượt). Bản thử nghiệm một quản trị viên, dùng máy/trình duyệt tin cậy; không xóa dữ liệu trang khi chưa lưu.
+- Xóa logic: bài chọn, bài cần kiểm dò, lượt, nhóm, toàn môn. Preview số lượng và phiên bản, xác nhận + lý do, audit trước/sau; giữ ảnh gốc, không ghi điểm khảo thí. Chỉ xóa khi đã lưu hết hàng đợi của môn (chưa hủy từng tác vụ pending).
+- Mã thế hệ theo môn chặn ghi từ phiên cũ. Không tự đổi thế hệ của hàng đợi. Nhận dạng lại ảnh lần xóa gần nhất của nhóm, lưu kết quả mới và bảo toàn lịch sử; cho phép chọn lại mẫu nếu nhóm không còn bài. Lần chấm cũ không còn hiệu lực khi nguồn thay đổi.
+- Chưa nghiệm thu SQL PostgreSQL, IndexedDB thực tế qua F5, giao diện tích hợp, hiệu năng 100.000 bài. Không dùng để chấm chính thức trước nghiệm thu.

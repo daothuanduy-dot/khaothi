@@ -1,6 +1,6 @@
-import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5b.2';
-import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5b.2';
-import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5b.2';
+import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5b.3';
+import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5b.3';
+import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5b.3';
 // Campaign workspace; admin-only. All persistent operations use scoped RPCs.
 export function mountScopes(root,inst,ctx){
  const q=s=>root.querySelector(s),panel=q('[data-scopes]'),list=q('[data-scope-list]'),detail=q('[data-scope-detail]'),notice=q('[data-scope-notice]');
@@ -89,7 +89,7 @@ export function mountScopes(root,inst,ctx){
   if(view!=='students'){const group=select([['','Chọn nhóm'],...groups.map(g=>[g.id,groupLabel(g,groups)])],groupId);group.onchange=()=>{if(!mayLeave()){group.value=groupId;return}groupId=group.value;draw(d)};fields.append(field('Nhóm chấm',group))}detail.append(fields);
   if(view==='students'){detail.append(roster(d,s));return}
   const g=groups.find(x=>x.id===groupId);if(!g&&view==='layout'){showStandaloneLibrary();return}if(!g){detail.append(el('p','Chưa có nhóm chấm. Về đợt chấm để thiết lập nhóm.','omr-empty'));return}
-  if(view==='scan'||view==='plus'||view==='search'||view==='calc'){detail.append(batchPanel({campaign:d,scope:s,group:g,rpc,active,lock:managementLock,sessions:batchSessions,supplement:view==='plus',reviewMode:view==='search',gradeMode:view==='calc',userId:inst.userId}));return}
+  if(view==='scan'||view==='plus'||view==='search'||view==='calc'){detail.append(batchPanel({campaign:d,scope:{...s,name:subjectLabel(s)},group:{...g,name:groupLabel(g,groups)},rpc,active,lock:managementLock,sessions:batchSessions,supplement:view==='plus',reviewMode:view==='search',gradeMode:view==='calc',userId:inst.userId}));return}
   const lib=libraryPanel({campaign:d,scope:{...s,name:subjectLabel(s)},group:g,label:groupLabel(g,groups),rpc,active,lock:managementLock,kind:view==='layout'?'template':'answer'});detail.append(lib);lib.setKind(view==='layout'?'template':'answer');return;
  }
  const quick=el('div',undefined,'omr-view-heading');quick.append(el('p','Chọn môn và nhóm, sau đó mở chức năng cần sử dụng.'),btn('Xem danh sách học sinh',()=>{independentFilter='';navigate('students')}));detail.append(quick);
