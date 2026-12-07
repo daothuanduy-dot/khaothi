@@ -434,3 +434,7 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 ### OMR v0.1.394-omr.2c.3.1 — Hiển thị phân công
 - Danh sách chọn cán bộ và bảng phân công hiển thị họ tên, môn theo phân công hiện có, email. Thiếu họ tên hoặc môn phải ghi rõ, không suy đoán từ email.
 - Phạm vi môn hiển thị tên chuẩn, kể cả mã ngoại ngữ và tên môn cũ đã biết; giữ nguyên ID, mã và quyền đã cấp.
+
+
+## G2A – Mẫu phiếu và đáp án (2c.4a)
+- Lưu bản nháp JSON theo đợt/môn/nhóm; phiên bản bất biến, quản trị viên duy nhất. Không kích hoạt chấm hoặc đồng bộ. Kiểm tra đầy đủ mẫu/che ảnh và quyền cán bộ ở bước sau.
