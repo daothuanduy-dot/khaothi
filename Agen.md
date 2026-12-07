@@ -503,3 +503,8 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Hỗ trợ ô góc trống, tiêu đề Câu/STT/Mã đề, số câu dạng 1–40 với đề một phần; vùng chỉ có hàng mã đề và đáp án theo thứ tự chỉ nhập sau xác nhận, đủ số câu và một phần duy nhất.
 - Giữ mã đề dạng chuỗi, kiểm tra trùng/thiếu, xác nhận ghi đè và hiển thị danh sách mã đề sau nhập.
 - Không đổi SQL, thuật toán nhận dạng, mẫu phiếu hoặc dữ liệu khảo thí. Kiểm thử parser, worksheet giả lập và Chromium RPC giả lập; chưa kiểm thử thư viện Excel thật hoặc Supabase thật.
+
+
+### OMR 0.1.394-omr.2c.4i.2 – Mẫu đáp án Excel đơn giản
+- Mẫu duy nhất sheet Đáp án, dòng 1 tên môn, dòng 2 Câu/Mã đề và các mã đề, từ dòng 3 câu hỏi. Một phần dùng 1…n, nhiều phần dùng I1, II1, III1. Biểu điểm cấu hình riêng.
+- Mã đề Text 3/4 chữ số, không tự thêm số 0; dùng mã đã tạo hoặc để trống các cột mới. Xem trước bảng cuộn nội bộ, xác nhận trước khi thay bản nháp. Không tự lưu hoặc đồng bộ.
