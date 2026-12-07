@@ -564,3 +564,7 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 - Lưu ID phiên bản cho từng bài và lượt; hiển thị bộ đáp án đang sử dụng. Mã đề không tồn tại hoặc chưa gắn đáp án thì chặn chấm, không suy đoán.
 - Cho phép quản trị chọn lại phiên bản từng bài có mã đề hợp lệ, yêu cầu lý do, kiểm tra revision, lưu nhật ký trước/sau trên CSDL. Bài cũ chưa có ID cần chọn rõ ràng; không suy diễn từ phiên bản mới nhất.
 - Chấm theo phiên bản từng bài, lưu snapshot đáp án theo lần chấm. Không đổi điểm khảo thí chính thức. Đề khác số câu cần nhóm riêng.
+
+
+### 2c.5b.2 – Tối ưu nhận dạng
+- Chồng lấp xử lý ảnh tiếp theo và lưu ảnh hiện tại, tối đa một ảnh chờ. Chỉ xác nhận sau RPC; lỗi lưu dừng, không ghi tiếp. Giữ nguyên ngưỡng nhận dạng, lịch sử và dữ liệu khảo thí.

@@ -1,4 +1,4 @@
-import {validateBank,normalizeAnswer} from './omr-library.js?v=0.1.394-omr.2c.5b.1';
+import {validateBank,normalizeAnswer} from './omr-library.js?v=0.1.394-omr.2c.5b.2';
 const units=x=>{const [a,b='']=x.replace(',','.').split('.');return BigInt(a)*1000000n+BigInt(b.padEnd(6,'0'))};
 const fmt=x=>`${x/1000000n}.${String(x%1000000n).padStart(6,'0')}`.replace(/\.?0+$/,'');
 const same=(p,v,k)=>{try{return normalizeAnswer(p,v)===normalizeAnswer(p,k)}catch{return false}};
