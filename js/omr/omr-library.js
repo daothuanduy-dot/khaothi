@@ -1,4 +1,4 @@
-import {namedTemplatePanel} from './omr-template-library.js?v=0.1.394-omr.2c.4d';
+import {namedTemplatePanel} from './omr-template-library.js?v=0.1.394-omr.2c.4e';
 // G2A: admin draft editor. No recognition/activation/score side effects.
 const parts=['I','II','III'];
 export function templateInfo(doc){

@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.394-omr.2c.4d&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.394-omr.2c.4e&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.394-omr.2c.4d';
+const APP_VERSION='v0.1.394-omr.2c.4e';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.394-omr.2c.4d';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.394-omr.2c.4e';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
 const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
 let displayedExam=null;
@@ -506,7 +506,7 @@ async function refreshOmrStaffAccess(){
  if(!area||!host||!button)return;area.hidden=true;host.replaceChildren();
  const active=()=>epoch===omrEpoch&&!!state.session?.user&&['grader','teacher'].includes(state.role);
  try{const {data,error}=await state.client.rpc('omr_g102c3_my_work');if(!active()||error||!Array.isArray(data)||!data.length)return;area.hidden=false;
- button.onclick=async()=>{if(!active())return;try{const {mountStaffWork}=await import('./omr/omr-management.js?v=0.1.394-omr.2c.4d');if(!active())return;let css=document.querySelector('link[data-omr-staff-css]');if(!css){css=document.createElement('link');css.rel='stylesheet';css.href='./css/omr.css?v=0.1.394-omr.2c.4d';css.dataset.omrStaffCss='1';document.head.append(css);}await mountStaffWork(host,{client:state.client,isActive:active});}catch(e){if(active())host.textContent='Không tải được phân hệ OMR: '+e.message;}};
+ button.onclick=async()=>{if(!active())return;try{const {mountStaffWork}=await import('./omr/omr-management.js?v=0.1.394-omr.2c.4e');if(!active())return;let css=document.querySelector('link[data-omr-staff-css]');if(!css){css=document.createElement('link');css.rel='stylesheet';css.href='./css/omr.css?v=0.1.394-omr.2c.4e';css.dataset.omrStaffCss='1';document.head.append(css);}await mountStaffWork(host,{client:state.client,isActive:active});}catch(e){if(active())host.textContent='Không tải được phân hệ OMR: '+e.message;}};
  }catch(e){console.warn('OMR chưa khả dụng',e);}
 }
 
@@ -514,7 +514,7 @@ async function openOmr(){
  const host=$('omr-admin-host');
  if(state.role!=='admin'||!state.session?.user)return;
  const epoch=omrEpoch;
- try{const {mountOmr}=await import('./omr/omr-module.js?v=0.1.394-omr.2c.4d');
+ try{const {mountOmr}=await import('./omr/omr-module.js?v=0.1.394-omr.2c.4e');
  if(epoch!==omrEpoch||state.role!=='admin'||!state.session?.user)return;
  await mountOmr(host,{userId:state.session.user.id,client:state.client,exams:()=>state.exams,isActive:()=>epoch===omrEpoch&&state.role==='admin'&&!!state.session?.user});
  }catch(error){if(epoch===omrEpoch){host.textContent='Không tải được Chấm trắc nghiệm. Chuyển tab rồi mở lại.';console.warn(error);}}

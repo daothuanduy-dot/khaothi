@@ -463,3 +463,11 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Thêm/sửa/xóa (ẩn có lịch sử) mẫu theo tên dùng chung; tạo từ ảnh, không yêu cầu JSON trước; mẫu cũ nhập lại được. Lưu phiên bản độc lập, không ghi điểm; chọn mẫu lưu tham chiếu phiên bản và bản sao nháp trong nhóm.
 - Vùng ảnh và danh sách cuộn riêng; giữ chuẩn Bright Education và trạng thái menu.
 - Lưới thủ công hai tâm, chưa kiểm định định vị/che ảnh/nhận dạng. Không bật chấm chính thức. Chỉ admin.
+
+
+### G2E – v0.1.394-omr.2c.4e (bản thử nghiệm)
+- Mặc định khoanh vùng tìm tâm ô in; chỉ thêm lưới khi đủ ô xác định duy nhất và người dùng chấp nhận. Thủ công là phương án dự phòng.
+- Tìm bốn mốc ứng viên, hỗ trợ nhấn gần mốc để bắt tâm; lưu vùng, tâm và patch. Không xoay/lật tự động.
+- Kính lúp 4×, kiểm tra căn chỉnh cục bộ tối đa 10 ảnh/lần, chỉ chiếu lưới, không suy đoán đáp án. Không tự công nhận mẫu đã kiểm định hoặc cho phép chấm.
+- Giữ nguyên RPC G2D, phân quyền và dữ liệu khảo thí. Vùng cuộn nội bộ; duy trì chuẩn Bright Education.
+- Cần kiểm chứng tâm ô thực tế, hướng ảnh và kiểm định nhận dạng trước khi mở G3.
