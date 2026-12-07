@@ -1,4 +1,4 @@
-import {readPixels,findGrid,findCorners,markerCandidates,markerInRegion,snapMarker,snapBubble,markerRecord,orderedCorners,homography,inspectAlignment,trialRead} from './omr-smart-grid.js?v=0.1.394-omr.2c.5a.2';
+import {readPixels,findGrid,findCorners,markerCandidates,markerInRegion,snapMarker,snapBubble,markerRecord,orderedCorners,homography,inspectAlignment,trialRead} from './omr-smart-grid.js?v=0.1.394-omr.2c.5a.3';
 // Named reusable template drafts. No recognition, activation, or scoring.
 const keys=['sbd','code','part1','part2','part3'];
 const titles={sbd:'Số báo danh',code:'Mã đề',part1:'Phần I',part2:'Phần II',part3:'Phần III',identity_regions:'Vùng định danh',answer_regions:'Vùng bài làm',anchors:'Mốc góc'};

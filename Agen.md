@@ -537,3 +537,9 @@ Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu r
 
 ### G3A.2 — v0.1.394-omr.2c.5a.2
 Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các phương án cùng nhóm, giữ nguyên định vị và cấu trúc đề thực tế. Dấu ✓ xanh chỉ là ô đọc được, không phải đúng đáp án. Khung xám nét đứt cho nhóm trắng, khung cam cho nhóm nghi vấn (tô trùng, mờ, hình học). Không đánh dấu phần ngoài cấu trúc đề. Không tự sửa SBD theo tên file hoặc danh sách. Chưa ghi CSDL hoặc chấm chính thức; cần đối chứng ảnh thật trước nghiệm thu.
+
+
+### v0.1.394-omr.2c.5a.3 – Kiểm dò thử nghiệm
+- Chọn thư mục gốc và tự duyệt thư mục con; bỏ tệp không phải ảnh.
+- Nhận dạng tô mờ có điều kiện tương phản và phân cách rõ; giữ cảnh báo tô trùng. Dấu V xanh lớn viền trắng.
+- Kiểm dò riêng theo nhóm, sửa từng ô, lưu kết quả gốc và lịch sử trong phiên; chưa lưu CSDL, chưa mở quyền cán bộ hoặc chấm chính thức.
