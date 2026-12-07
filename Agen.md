@@ -457,3 +457,9 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Hiệu chỉnh tâm ô trên ảnh mẫu cục bộ đã căn chỉnh, nhập JSON Desktop, giữ đồng bộ metadata khối; chưa tạo mẫu mới từ ảnh trắng hay kiểm định góc/mặt nạ.
 - Bảng cấu trúc đề, điểm từng câu, 5 mức phần II, đáp án theo mã đề; giữ JSON nâng cao và lưu phiên bản nháp qua RPC G2A. Chưa kích hoạt chấm.
 - Không thay đổi điểm, phân quyền, cấu trúc CSDL.
+
+
+### v0.1.394-omr.2c.4d – Thư viện mẫu phiếu
+- Thêm/sửa/xóa (ẩn có lịch sử) mẫu theo tên dùng chung; tạo từ ảnh, không yêu cầu JSON trước; mẫu cũ nhập lại được. Lưu phiên bản độc lập, không ghi điểm; chọn mẫu lưu tham chiếu phiên bản và bản sao nháp trong nhóm.
+- Vùng ảnh và danh sách cuộn riêng; giữ chuẩn Bright Education và trạng thái menu.
+- Lưới thủ công hai tâm, chưa kiểm định định vị/che ảnh/nhận dạng. Không bật chấm chính thức. Chỉ admin.
