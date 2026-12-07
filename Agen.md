@@ -471,3 +471,9 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Kính lúp 4×, kiểm tra căn chỉnh cục bộ tối đa 10 ảnh/lần, chỉ chiếu lưới, không suy đoán đáp án. Không tự công nhận mẫu đã kiểm định hoặc cho phép chấm.
 - Giữ nguyên RPC G2D, phân quyền và dữ liệu khảo thí. Vùng cuộn nội bộ; duy trì chuẩn Bright Education.
 - Cần kiểm chứng tâm ô thực tế, hướng ảnh và kiểm định nhận dạng trước khi mở G3.
+
+### G2E.1 – v0.1.394-omr.2c.4f (Advanced Marker Alignment)
+- Tìm ứng viên khối đen toàn ảnh, xét tổ hợp bốn mốc theo hình học, độ đồng nhất kích thước, tỷ lệ và vị trí tương đối; không lấy độc lập mốc gần mép nhất. Từ chối các vị trí cạnh tranh gần điểm số.
+- Cho phép chọn và sửa từng vị trí TL/TR/BR/BL bằng khoanh vùng hoặc bắt tâm; chỉ ghi khi chấp nhận đủ bốn mốc có hình học đúng. Không xóa lưới cũ khi sửa mốc.
+- Khi có patch tham chiếu, dùng tỷ lệ hình dạng; kiểm tra vạch phụ đã cấu hình trong timing_strips sau phép chiếu. Chưa so khớp patch pixel đầy đủ, chưa tự phát hiện mốc phụ, chưa căn chỉnh cục bộ hoặc suy ra mốc thiếu.
+- Giữ hướng ảnh; kiểm định sơ bộ, không kích hoạt chấm. Không thay đổi RPC, dữ liệu khảo thí hoặc phân quyền. Danh sách/vùng ảnh cuộn nội bộ.
