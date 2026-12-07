@@ -9,7 +9,7 @@ let sbdGroupEditor;
 import {optimizeByGroups,allocateByGroups,validateRoomGroups,validateGroupSbdSequence,editFreeRoom,groupClassMap} from './group-rooming.js?v=158';
 import {orderSbdGroups,sumPreviousResults} from './sbd-groups.js?v=154';
 import {orderElectiveRoomPlan,numberSavedElectiveRooms,adjustRoomPlanCount,allocateCandidatesToRoomPlan as baseAllocateRooms,isValidSbd,optimizeElectiveRooms as baseElectiveRooms,optimizeMandatoryRooms as baseMandatoryRooms,restoreRoomingPlan,roomExportRowPositions,SUBJECTS} from './rooming.js?v=0.1.212&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&subjectplan=203&subjectcatalog=386';
-import {loadTabModules} from './module-loader.js?v=0.1.394-omr.2c.2b.2b&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
+import {loadTabModules} from './module-loader.js?v=0.1.394-omr.2c.3&choice=152&sbd=161&forms=163&statistics=168&manual=179&private=181&sbdoptions=182&choiceflow=183&layout=184&hallcontrols=185&excelhall=186&inheritrooms=187&blocks=188&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&corrections=194&averages=195&rankgroups=196&topstudents=199&templateexport=201&supplemental=202';
 import {wireOperations,createPrintFrame} from './operations.js?v=0.1.309&forms=163&precision=168&absences=189&resetrooming=190&absentscores=191&roomlabels=192&amendments=193&scriptrooms=203&scriptmatch=237';
 import {wireAccounts} from './accounts.js?v=0.1.374&subjectcatalog=386';
 import {wireTeaching} from './teaching.js?v=0.1.377';
@@ -26,7 +26,7 @@ import {wireSupplementalSubjects} from './supplemental-subjects.js?v=202';
 import {wireChoiceReports} from './choice-report.js?v=0.1.212&choice=151&precision=399';
 import {loadExamRounds} from './rounds.js?v=0.1.212';
 import {publicConfig,validatePublicConfig} from './public-config.js?v=0.1.148';
-const APP_VERSION='v0.1.394-omr.2c.2b.2b';
+const APP_VERSION='v0.1.394-omr.2c.3';
 const APP_BUILD='2026-11-02-bag-assignment-status-220';
 const $=id=>document.getElementById(id);
 const state={client:null,session:null,role:null,exams:[],candidates:[],selectedCandidateIds:[],selectedExam:null,preview:null,config:null,rosterCandidates:[],rosterRegs:[],rosterPage:0,rosterPageSize:50,rosterDirty:new Map(),formData:null,absenceRows:[],scriptRooms:[],scriptFinalizationId:null,graderWork:[],graderQueue:[],graderQueueIndex:0};
@@ -141,7 +141,7 @@ function showConnectionFailure(error){
   $('login-submit').disabled=true;$('google-login').disabled=true;
   message($('login-message'),`Chưa kết nối được hệ thống: ${detail}`,'error');
 }
-function updateVersionDisplay(){const label='v0.1.394-omr.2c.2b.2b';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
+function updateVersionDisplay(){const label='v0.1.394-omr.2c.3';const top=$('app-version');if(top)top.textContent=label;const foot=$('footer-version');if(foot)foot.textContent=`Khảo thí trực tuyến · ${label}`;document.documentElement.dataset.appVersion=APP_VERSION;}
 const scopedTabs=new Set(['candidates','subjects','sbd','rooming','forms','absences','scripts','scores']);
 const contextSelects=['rooming-exam-select','subject-exam-select','settings-exam-select','sbd-exam-select','forms-exam','absence-exam','script-exam','school-student-exam','scores-exam'];
 let displayedExam=null;
@@ -263,7 +263,7 @@ async function updateTeacherIdentity(user){
   const subjectLabel=[...subjects].sort((a,b)=>a.localeCompare(b,'vi')).map(s=>subjectName(s)).join(', ');
   target.textContent=`${name||'Chưa cập nhật họ tên'} · Giáo viên ${subjectLabel?`môn ${subjectLabel}`:(subjectLookupFailed?'(không tải được môn)':'(chưa được phân môn)')}`;
 }
-async function enterApp(user){omrEpoch++;$('omr-admin-host')?.replaceChildren();
+async function enterApp(user){omrEpoch++;$('omr-admin-host')?.replaceChildren();$('grader-omr-host')?.replaceChildren();if($('grader-omr-area'))$('grader-omr-area').hidden=true;
   state.session={user};
   const{data:role,error:roleError}=await state.client.rpc('exam_current_user_role');
   if(roleError)throw new Error(`Không xác định được quyền tài khoản. Hãy chạy migration v0.1.59. ${roleError.message}`);
@@ -278,6 +278,7 @@ async function enterApp(user){omrEpoch++;$('omr-admin-host')?.replaceChildren();
     try{await operations?.enterAsGrader()}
     catch(error){message($('grader-message'),error?.message||String(error),'error')}
     await scoreAssignments?.refreshTeacher();
+    void refreshOmrStaffAccess();
     return;
   }
   if(role!=='admin'){
@@ -287,7 +288,7 @@ async function enterApp(user){omrEpoch++;$('omr-admin-host')?.replaceChildren();
   }
   $('logout-btn').classList.remove('hidden');showScreen('app-screen');switchTab('exams');await loadExams();renderSubjects();
 }
-async function signOut(){omrEpoch++;$('omr-admin-host')?.replaceChildren();window.clearExamGlobalToast?.();activityMonitor?.stop();const area=$('grader-assigned-area');if(area){area.hidden=true;area.classList.add('hidden')}await state.client?.auth.signOut();state.session=null;state.role=null;state.selectedExam=null;state.preview=null;state.formData=null;updateSelectedExamTitle();$('user-email').textContent='';$('logout-btn').classList.add('hidden');showScreen('login-screen')}
+async function signOut(){omrEpoch++;$('omr-admin-host')?.replaceChildren();$('grader-omr-host')?.replaceChildren();if($('grader-omr-area'))$('grader-omr-area').hidden=true;window.clearExamGlobalToast?.();activityMonitor?.stop();const area=$('grader-assigned-area');if(area){area.hidden=true;area.classList.add('hidden')}await state.client?.auth.signOut();state.session=null;state.role=null;state.selectedExam=null;state.preview=null;state.formData=null;updateSelectedExamTitle();$('user-email').textContent='';$('logout-btn').classList.add('hidden');showScreen('login-screen')}
 async function loadExams(){
   const body=$('exam-table-body');
   body.innerHTML='<tr><td colspan="4" class="empty">Đang tải...</td></tr>';
@@ -500,11 +501,20 @@ function organizeAdminModules(){
   for(const name of ['settings','accounts','teaching','score-assignments']){const panel=document.getElementById(`tab-${name}`);if(panel){panel.classList.toggle('hidden',name!=='settings');panel.hidden=name!=='settings';}}
 }
 let omrEpoch=0;
+async function refreshOmrStaffAccess(){
+ const epoch=omrEpoch,area=$('grader-omr-area'),host=$('grader-omr-host'),button=$('grader-omr-open');
+ if(!area||!host||!button)return;area.hidden=true;host.replaceChildren();
+ const active=()=>epoch===omrEpoch&&!!state.session?.user&&['grader','teacher'].includes(state.role);
+ try{const {data,error}=await state.client.rpc('omr_g102c3_my_work');if(!active()||error||!Array.isArray(data)||!data.length)return;area.hidden=false;
+ button.onclick=async()=>{if(!active())return;try{const {mountStaffWork}=await import('./omr/omr-management.js?v=0.1.394-omr.2c.3');if(!active())return;let css=document.querySelector('link[data-omr-staff-css]');if(!css){css=document.createElement('link');css.rel='stylesheet';css.href='./css/omr.css?v=0.1.394-omr.2c.3';css.dataset.omrStaffCss='1';document.head.append(css);}await mountStaffWork(host,{client:state.client,isActive:active});}catch(e){if(active())host.textContent='Không tải được phân hệ OMR: '+e.message;}};
+ }catch(e){console.warn('OMR chưa khả dụng',e);}
+}
+
 async function openOmr(){
  const host=$('omr-admin-host');
  if(state.role!=='admin'||!state.session?.user)return;
  const epoch=omrEpoch;
- try{const {mountOmr}=await import('./omr/omr-module.js?v=0.1.394-omr.2c.2b.2b');
+ try{const {mountOmr}=await import('./omr/omr-module.js?v=0.1.394-omr.2c.3');
  if(epoch!==omrEpoch||state.role!=='admin'||!state.session?.user)return;
  await mountOmr(host,{userId:state.session.user.id,client:state.client,exams:()=>state.exams,isActive:()=>epoch===omrEpoch&&state.role==='admin'&&!!state.session?.user});
  }catch(error){if(epoch===omrEpoch){host.textContent='Không tải được Chấm trắc nghiệm. Chuyển tab rồi mở lại.';console.warn(error);}}

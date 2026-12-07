@@ -422,3 +422,10 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Cho phép N1–N7 trong đợt độc lập; mặc định vẫn chọn 9 môn như trước. Không tự thêm vào đợt cũ.
 - File mẫu gồm Danh sach (trống), Mon thi (đầy đủ mã và trạng thái), Huong dan, Vi du. Không nhập dữ liệu ví dụ.
 - Phân biệt môn chưa có trong đợt, mã không hợp lệ và mã trùng. Không thay đổi mã/ID cũ hoặc dữ liệu khảo thí.
+
+
+## OMR 2c.3 – Phân nhóm và phân công nhanh
+- Mặc định nhóm chung; phân nhóm theo học sinh hoặc lọc lớp, lưu theo đúng môn; không sửa kỳ thi.
+- Cán bộ chấm có thể được phân công toàn đợt, môn hoặc nhóm. Chọn tất cả/bỏ chọn tất cả 8 quyền nghiệp vụ; không bao gồm quyền quản trị, thay đổi che mã hóa, mật khẩu xuất hoặc đồng bộ điểm. Phạm vi toàn đợt tự kế thừa môn/nhóm mới.
+- Quyền được lưu phía máy chủ, danh sách phân công riêng của cán bộ chỉ trả về phạm vi và quyền, chưa trả ảnh, đáp án hoặc điểm.
+- Không tác động kết quả kỳ thi đã tồn tại; nghiệm thu RLS/RPC thực tế trước triển khai.
