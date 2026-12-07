@@ -517,3 +517,7 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 
 ### OMR 2c.4i.4 – Lưu bộ đáp án
 Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu rõ ràng. Nhập Excel không tự ghi CSDL. Cho phép lưu đáp án đầy đủ dưới dạng bản nháp khi tổng biểu điểm chưa khớp, cần xác nhận; không kích hoạt chấm. RPC G2A giữ nguyên; đối chiếu tài liệu trả về trước khi báo đã lưu.
+
+### OMR 2c.4i.5 – Bảng đáp án và biên bản đối soát
+- Hiển thị toàn bộ mã đề theo cột, câu theo hàng; sửa trực tiếp, cuộn nội bộ hai chiều, cố định tiêu đề và cột câu.
+- In biên bản đối soát từ nội dung hiện tại, ghi phạm vi, phiên bản và trạng thái lưu; chia nhóm tối đa 12 mã đề khi in A4 ngang, có chỗ ký. Không ghi dữ liệu hoặc điểm khi in.
