@@ -489,3 +489,11 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 ### v0.1.394-omr.2c.4h (07/12/2026) – tâm ô in
 - Tìm đường viền đa hướng trước khi dựng lưới; tinh chỉnh mỗi tâm theo bán kính chung, không dựa vào trọng tâm nét tô. Kiểm tra hàng/cột ngoài lưới và không cho phép ghi đè điều kiện complete. Giữ nguyên thuật toán mốc.
 - Kiểm thử ảnh PL.13: 598/602 tâm ứng viên, 19/20 khối hoàn chỉnh; khối II câu 3 còn thiếu 4 ô, cần đối chiếu. Chưa đo sai số với tọa độ chuẩn độc lập; không kích hoạt chấm điểm.
+
+
+### v0.1.394-omr.2c.4i – kiểm định mẫu, Excel và biểu điểm
+- Nhận dạng thử cục bộ theo mẫu đang mở, không lưu bài/điểm; hiển thị SBD, mã đề, từng phần, ô trắng và nghi vấn; không tự xoay/lật. Bốn mốc không chứng minh hướng ảnh hay độ chính xác.
+- Chỉ hiển thị biểu điểm phần có số câu > 0; phần I/III điểm mỗi câu đúng, phần II 5 mức 0–4 ý đúng; áp dụng nhanh toàn phần có xác nhận, chỉnh riêng từng câu, tổng điểm tính lại.
+- Nhập Excel/dán bảng theo hàng hoặc cột, mã đề dạng chuỗi, không tự thêm số 0; xác nhận ghi đè mã đề; tệp mẫu có sheet hướng dẫn và ví dụ riêng. Dữ liệu nhập chỉ là bản nháp.
+- Giữ nguyên RPC, phân quyền, dữ liệu khảo thí và thuật toán tìm mốc/lưới 2c.4h. Danh sách dài cuộn nội bộ, tiêu đề cố định.
+- Kiểm thử thuật toán và Chromium với RPC giả lập; kiểm thử đọc/xuất Excel bằng thư viện CDN thực tế và Supabase thật chưa hoàn thành.
