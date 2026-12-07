@@ -513,3 +513,7 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Tách tên hàm normalizeExcelLabel khỏi tham số label (tên nhóm chấm).
 - Nghiệm thu sự kiện chọn tệp Excel và chọn sheet Đáp án, không chỉ kiểm thử parser hoặc clipboard.
 - Giữ nguyên cấu trúc một sheet, biểu điểm và xác nhận nhập. Không migration SQL.
+
+
+### OMR 2c.4i.4 – Lưu bộ đáp án
+Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu rõ ràng. Nhập Excel không tự ghi CSDL. Cho phép lưu đáp án đầy đủ dưới dạng bản nháp khi tổng biểu điểm chưa khớp, cần xác nhận; không kích hoạt chấm. RPC G2A giữ nguyên; đối chiếu tài liệu trả về trước khi báo đã lưu.
