@@ -557,3 +557,10 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 - Nhật ký do máy chủ ghi `auth.uid()`, thời gian và revision; cập nhật kiểm dò kiểm tra revision; ảnh và kết quả gốc không ghi đè. Không xóa nhật ký trong giao diện. FK restrict bảo vệ đợt/môn/nhóm có dữ liệu; chức năng lưu trữ/thu hồi và chính sách thời hạn lưu chưa xây dựng. Không tự di chuyển phiên cũ trong RAM/IndexedDB.
 - SQL chỉ bổ sung schema riêng và RPC, không cập nhật bảng điểm khảo thí. Chấm chỉ là thử nghiệm, chưa duyệt/chưa đồng bộ. Kiểm dò/điểm thử do client tính, không coi là kết quả đã xác thực máy chủ.
 - Phân trang truy vấn metadata 50 bản ghi, ảnh tải theo yêu cầu. Bản thử nghiệm dùng bytea trong PostgreSQL, tối đa 20 MB/ảnh (giới hạn dung lượng HTTP thực tế phụ thuộc hạ tầng); chưa tối ưu quy mô 100.000 bài, chưa kiểm thử tải lớn. Một người quản trị thao tác trên một môn tại một thời điểm. Kiến trúc chính thức cần private object storage, hàng đợi/worker, phân trang server và kiểm soát đồng thời toàn phiên. SQL cần kiểm thử staging trước production.
+
+
+## 2c.5b.1 – Gắn bộ đáp án theo bài và lượt nhận dạng
+- Nhận dạng chính tự lấy phiên bản đáp án lưu gần nhất đúng môn/nhóm; chỉ lấy cấu trúc đề khi đọc ảnh. Nhận dạng bổ sung cho phép chọn phiên bản khác cùng nhóm, cùng số câu và độ dài mã đề.
+- Lưu ID phiên bản cho từng bài và lượt; hiển thị bộ đáp án đang sử dụng. Mã đề không tồn tại hoặc chưa gắn đáp án thì chặn chấm, không suy đoán.
+- Cho phép quản trị chọn lại phiên bản từng bài có mã đề hợp lệ, yêu cầu lý do, kiểm tra revision, lưu nhật ký trước/sau trên CSDL. Bài cũ chưa có ID cần chọn rõ ràng; không suy diễn từ phiên bản mới nhất.
+- Chấm theo phiên bản từng bài, lưu snapshot đáp án theo lần chấm. Không đổi điểm khảo thí chính thức. Đề khác số câu cần nhóm riêng.
