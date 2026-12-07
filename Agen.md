@@ -477,3 +477,10 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Cho phép chọn và sửa từng vị trí TL/TR/BR/BL bằng khoanh vùng hoặc bắt tâm; chỉ ghi khi chấp nhận đủ bốn mốc có hình học đúng. Không xóa lưới cũ khi sửa mốc.
 - Khi có patch tham chiếu, dùng tỷ lệ hình dạng; kiểm tra vạch phụ đã cấu hình trong timing_strips sau phép chiếu. Chưa so khớp patch pixel đầy đủ, chưa tự phát hiện mốc phụ, chưa căn chỉnh cục bộ hoặc suy ra mốc thiếu.
 - Giữ hướng ảnh; kiểm định sơ bộ, không kích hoạt chấm. Không thay đổi RPC, dữ liệu khảo thí hoặc phân quyền. Danh sách/vùng ảnh cuộn nội bộ.
+
+### G2E.2 – v0.1.394-omr.2c.4g (Smart Bubble Grid)
+- Giữ nguyên nhận diện mốc 2c.4f. Tìm tâm theo nhiều ngưỡng, bao gồm ô tô kín, ước lượng lưới hàng/cột và kiểm tra đường viền cục bộ. Không đọc giá trị đáp án từ độ đậm ở bước thiết lập.
+- Hiển thị vòng cam cho tâm tìm lại hoặc vị trí còn thiếu; không cho chấp nhận khi thiếu tâm. Nếu đủ tâm nhưng có nghi vấn, yêu cầu xác nhận trực quan trước khi lưu bản nháp.
+- SBD 10 hàng theo số chữ số; mã đề 3/4 cột; I 4 cột; II 4x2; III 12x4 với 43 vị trí hợp lệ theo cấu trúc hiện hành.
+- Không sửa mẫu đã lưu tự động, không thay đổi SQL, không kích hoạt chấm. Giữ hướng ảnh và giao diện cuộn nội bộ.
+- Kiểm thử DI chỉ là đếm ứng viên trên vùng tham chiếu chưa căn chỉnh, không phải tỷ lệ đúng. Cần ảnh gốc và tọa độ đối chứng để nghiệm thu.
