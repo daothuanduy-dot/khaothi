@@ -438,3 +438,8 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 
 ## G2A – Mẫu phiếu và đáp án (2c.4a)
 - Lưu bản nháp JSON theo đợt/môn/nhóm; phiên bản bất biến, quản trị viên duy nhất. Không kích hoạt chấm hoặc đồng bộ. Kiểm tra đầy đủ mẫu/che ảnh và quyền cán bộ ở bước sau.
+
+
+### OMR 2c.4a.1 – Điều hướng theo chức năng
+- Phân công, Danh sách học sinh, Mẫu phiếu, Đáp án có thẻ điều hướng riêng; chỉ hiện khu vực đang chọn. Danh sách đợt và danh sách học sinh mở theo yêu cầu.
+- Giữ phạm vi đợt/môn/nhóm khi chuyển chức năng; cảnh báo trước khi bỏ bản nháp chưa lưu. Không thay đổi SQL, quyền hoặc dữ liệu khảo thí.
