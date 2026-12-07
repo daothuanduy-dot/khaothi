@@ -497,3 +497,9 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Nhập Excel/dán bảng theo hàng hoặc cột, mã đề dạng chuỗi, không tự thêm số 0; xác nhận ghi đè mã đề; tệp mẫu có sheet hướng dẫn và ví dụ riêng. Dữ liệu nhập chỉ là bản nháp.
 - Giữ nguyên RPC, phân quyền, dữ liệu khảo thí và thuật toán tìm mốc/lưới 2c.4h. Danh sách dài cuộn nội bộ, tiêu đề cố định.
 - Kiểm thử thuật toán và Chromium với RPC giả lập; kiểm thử đọc/xuất Excel bằng thư viện CDN thực tế và Supabase thật chưa hoàn thành.
+
+### v0.1.394-omr.2c.4i.1 – sửa nhập đáp án Excel
+- Khi RPC tải thành công nhưng chưa có bản nháp, khởi tạo cấu hình trống có cấu trúc hợp lệ, không sinh mã đề mẫu. Không đọc JSON rỗng.
+- Hỗ trợ ô góc trống, tiêu đề Câu/STT/Mã đề, số câu dạng 1–40 với đề một phần; vùng chỉ có hàng mã đề và đáp án theo thứ tự chỉ nhập sau xác nhận, đủ số câu và một phần duy nhất.
+- Giữ mã đề dạng chuỗi, kiểm tra trùng/thiếu, xác nhận ghi đè và hiển thị danh sách mã đề sau nhập.
+- Không đổi SQL, thuật toán nhận dạng, mẫu phiếu hoặc dữ liệu khảo thí. Kiểm thử parser, worksheet giả lập và Chromium RPC giả lập; chưa kiểm thử thư viện Excel thật hoặc Supabase thật.
