@@ -450,3 +450,10 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Chỉ hiển thị workspace của chức năng đã chọn ngay dưới menu; giữ đợt/môn/nhóm; cảnh báo bản nháp chưa lưu.
 - Tạo đợt và danh sách đợt mở theo yêu cầu. Bảng compact, lọc ngang, phân trang; responsive. Không tái áp đặt hình thức thi làm điều kiện chấm.
 - Mọi bản sau đối chiếu ảnh render thực tế với mẫu duyệt, không sửa RPC/điểm/quyền ngoài phạm vi.
+
+
+### G2B/C – 2c.4c (bản nháp)
+- Danh sách dài dùng vùng cuộn nội bộ, tiêu đề bảng cố định, thanh thao tác và phân trang ngoài vùng cuộn. Áp dụng các phiên sau.
+- Hiệu chỉnh tâm ô trên ảnh mẫu cục bộ đã căn chỉnh, nhập JSON Desktop, giữ đồng bộ metadata khối; chưa tạo mẫu mới từ ảnh trắng hay kiểm định góc/mặt nạ.
+- Bảng cấu trúc đề, điểm từng câu, 5 mức phần II, đáp án theo mã đề; giữ JSON nâng cao và lưu phiên bản nháp qua RPC G2A. Chưa kích hoạt chấm.
+- Không thay đổi điểm, phân quyền, cấu trúc CSDL.
