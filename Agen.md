@@ -533,3 +533,7 @@ Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu r
 - Mẫu phiếu là sức chứa, cấu trúc đề là số câu thực tế I/II/III lấy từ đáp án hoặc khai báo; cố định theo nhóm trong phiên.
 - Xem ảnh gốc/lưới theo yêu cầu; phân trang 100 kết quả, không giới hạn cứng số ảnh mỗi lượt.
 - Quy mô 100.000 bài/môn yêu cầu lưu trữ bền vững, hàng đợi worker, phân trang máy chủ; bản thử cục bộ chưa đạt nghiệm thu quy mô. Không ghi điểm.
+
+
+### G3A.2 — v0.1.394-omr.2c.5a.2
+Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các phương án cùng nhóm, giữ nguyên định vị và cấu trúc đề thực tế. Dấu ✓ xanh chỉ là ô đọc được, không phải đúng đáp án. Khung xám nét đứt cho nhóm trắng, khung cam cho nhóm nghi vấn (tô trùng, mờ, hình học). Không đánh dấu phần ngoài cấu trúc đề. Không tự sửa SBD theo tên file hoặc danh sách. Chưa ghi CSDL hoặc chấm chính thức; cần đối chứng ảnh thật trước nghiệm thu.
