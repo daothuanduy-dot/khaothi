@@ -1,12 +1,12 @@
 <section class="omr-shell" aria-label="Chấm trắc nghiệm">
-  <header class="omr-heading"><div class="omr-brand-icon" data-icon="scan"></div><div><div class="omr-kicker">PHÂN HỆ KHẢO THÍ</div><h2>Chấm trắc nghiệm</h2><p>Quản lý nhận dạng, kiểm dò và kết quả bài thi</p></div></header>
+  <aside class="omr-sidebar" data-omr-sidebar aria-label="Điều hướng OMR"></aside><div class="omr-main"><header class="omr-heading"><div class="omr-brand-icon" data-icon="scan"></div><div><div class="omr-kicker">PHÂN HỆ KHẢO THÍ</div><h2>Chấm trắc nghiệm</h2><p>Quản lý nhận dạng, kiểm dò và kết quả bài thi</p></div></header>
   <div class="omr-section-title"><h3>Phương thức chấm</h3><p>Chọn phạm vi làm việc riêng, không phụ thuộc kỳ thi đang chọn trên hệ thống.</p></div>
   <div class="omr-modes" role="group" aria-label="Phương thức chấm">
     <button type="button" class="omr-mode" data-mode="linked" aria-pressed="false"><span class="omr-mode-icon" data-icon="school"></span><span class="omr-mode-copy"><strong>Chấm theo kỳ thi</strong><small>Liên kết kỳ thi, môn thi và danh sách thí sinh.</small><span class="omr-mode-action">Chọn kỳ thi <span aria-hidden="true">→</span></span></span><span class="omr-radio" aria-hidden="true"></span></button>
     <button type="button" class="omr-mode omr-independent" data-mode="independent" aria-pressed="true"><span class="omr-mode-icon" data-icon="file"></span><span class="omr-mode-copy"><strong>Chấm độc lập</strong><small>Chấm bài không phụ thuộc kỳ thi trong hệ thống.</small><span class="omr-mode-action">Tạo đợt chấm <span aria-hidden="true">→</span></span></span><span class="omr-radio" aria-hidden="true"></span></button>
   </div>
   <div class="omr-context"><div class="omr-context-independent"><p>Kết quả độc lập không đồng bộ bảng điểm kỳ thi.</p></div><div class="omr-context-linked" hidden><div class="omr-fields"><label>Kỳ thi<select data-field="exam"><option value="">Chọn kỳ thi</option></select></label></div><p data-status role="status">Chọn kỳ thi để tạo đợt chấm và lấy các môn đã cấu hình trắc nghiệm.</p></div></div>
-  <div class="omr-section-title omr-work-title"><h3>Chức năng</h3></div>
+  <div class="omr-breadcrumb">Chấm trắc nghiệm <span aria-hidden="true">›</span> <strong data-omr-crumb>Đợt chấm</strong></div><div class="omr-section-title omr-work-title"><h3>Chức năng</h3></div>
   <div class="omr-work-grid" data-work-grid></div>
   <section class="omr-scopes omr-context" data-scopes aria-label="Đợt chấm">
     <div class="omr-section-title"><h3>Quản lý đợt chấm</h3><p>Quản lý môn thi, nhóm chấm và các lần tiếp nhận bài.</p></div>
@@ -20,4 +20,4 @@
     <div data-scope-list></div><div data-scope-detail hidden></div>
   </section>
   <footer class="omr-footer"><span data-icon="shield"></span><span>Chưa hỗ trợ nhận dạng, chấm hoặc đồng bộ điểm trong phiên bản này.</span></footer>
-</section>
+</div></section>

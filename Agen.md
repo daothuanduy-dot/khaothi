@@ -443,3 +443,10 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 ### OMR 2c.4a.1 – Điều hướng theo chức năng
 - Phân công, Danh sách học sinh, Mẫu phiếu, Đáp án có thẻ điều hướng riêng; chỉ hiện khu vực đang chọn. Danh sách đợt và danh sách học sinh mở theo yêu cầu.
 - Giữ phạm vi đợt/môn/nhóm khi chuyển chức năng; cảnh báo trước khi bỏ bản nháp chưa lưu. Không thay đổi SQL, quyền hoặc dữ liệu khảo thí.
+
+
+## OMR UI — chuẩn được duyệt 07/12/2026 (2c.4b)
+- Sidebar trái trong phân hệ, breadcrumb và thẻ chức năng compact; duy nhất thẻ hiện hành có viền xanh #2563EB, nền #EFF6FF và dấu ✓ góc phải.
+- Chỉ hiển thị workspace của chức năng đã chọn ngay dưới menu; giữ đợt/môn/nhóm; cảnh báo bản nháp chưa lưu.
+- Tạo đợt và danh sách đợt mở theo yêu cầu. Bảng compact, lọc ngang, phân trang; responsive. Không tái áp đặt hình thức thi làm điều kiện chấm.
+- Mọi bản sau đối chiếu ảnh render thực tế với mẫu duyệt, không sửa RPC/điểm/quyền ngoài phạm vi.
