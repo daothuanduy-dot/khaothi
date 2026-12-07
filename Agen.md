@@ -429,3 +429,8 @@ RPC chỉ đọc, quyền quản trị; giữ SBD riêng theo môn đối với 
 - Cán bộ chấm có thể được phân công toàn đợt, môn hoặc nhóm. Chọn tất cả/bỏ chọn tất cả 8 quyền nghiệp vụ; không bao gồm quyền quản trị, thay đổi che mã hóa, mật khẩu xuất hoặc đồng bộ điểm. Phạm vi toàn đợt tự kế thừa môn/nhóm mới.
 - Quyền được lưu phía máy chủ, danh sách phân công riêng của cán bộ chỉ trả về phạm vi và quyền, chưa trả ảnh, đáp án hoặc điểm.
 - Không tác động kết quả kỳ thi đã tồn tại; nghiệm thu RLS/RPC thực tế trước triển khai.
+
+
+### OMR v0.1.394-omr.2c.3.1 — Hiển thị phân công
+- Danh sách chọn cán bộ và bảng phân công hiển thị họ tên, môn theo phân công hiện có, email. Thiếu họ tên hoặc môn phải ghi rõ, không suy đoán từ email.
+- Phạm vi môn hiển thị tên chuẩn, kể cả mã ngoại ngữ và tên môn cũ đã biết; giữ nguyên ID, mã và quyền đã cấp.
