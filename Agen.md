@@ -590,3 +590,8 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 - Ảnh mới không ghi vào PostgreSQL; lưu imageRef (kind, rootId, rootName, path, size), SHA-256 và kết quả nghiệp vụ; truy cập thư mục qua File System Access API, lưu handle trong IndexedDB theo tài khoản/đợt/môn. Khi mất quyền hoặc đổi máy phải liên kết lại, đối chiếu SHA-256 trước khi xem.
 - Bảo toàn ảnh CSDL cũ; nhận dạng lại có thể tham chiếu ảnh cũ thay vì nhân bản. Không xóa ảnh gốc. Hoàn tất hàng đợi 2c.5b.4 trước migration.
 - Giai đoạn tiếp: Drive API + lưu drive_file_id đã kiểm chứng; kho bài thi chung trắc nghiệm/tự luận; công bố bài làm theo học sinh/kỳ/khối, truy xuất qua Edge Function kiểm quyền, không chia sẻ công khai, lưu vết truy cập. Chưa triển khai cổng xem bài hoặc xác nhận đồng bộ Drive ở bản này.
+
+
+### 2c.5b.5.1 – Chuẩn hóa giao diện danh sách và kiểm dò
+- Bỏ cột Bộ đáp án trong danh sách nhận dạng/kiểm dò; giữ liên kết, thông tin ở chi tiết và nút chọn đáp án trong nhận dạng; ở danh sách kiểm dò chỉ hiện nút khi chưa gắn hoặc mã đề không phù hợp.
+- Checkbox OMR 16 × 16 CSS px, nhãn kiểm dò nằm ngang, giữ focus bàn phím. Không thay đổi dấu tích trên ảnh hoặc SQL.

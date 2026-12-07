@@ -53,3 +53,18 @@
 .omr-shell .omr-smart-loupe{width:144px;height:144px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;max-width:100%}.omr-shell .omr-smart-check{margin:12px 0;padding:12px;border:1px solid #dbe3ef;border-radius:10px}.omr-shell .omr-smart-check[hidden]{display:none!important}.omr-shell .omr-smart-check .omr-view-heading{flex-wrap:wrap}.omr-shell .omr-smart-check .omr-grid-scroll{max-height:420px;overflow:auto}
 /* Marker setup: suppress irrelevant row/column fields, even with flex labels. */
 .omr-shell .omr-visual-fields [hidden]{display:none!important}
+
+/* 2c.5b.5.1: native compact checkboxes, isolated to OMR. */
+.omr-shell input[type="checkbox"] {
+  appearance: auto; width: 16px !important; height: 16px !important;
+  min-width: 16px !important; min-height: 16px !important;
+  max-width: 16px !important; max-height: 16px !important;
+  padding: 0 !important; margin: 0; flex: 0 0 16px;
+  vertical-align: middle; accent-color: #2563eb; cursor: pointer;
+}
+.omr-shell input[type="checkbox"]:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.omr-shell label.omr-check-label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; width: auto; min-width: 0; min-height: 30px; cursor: pointer; }
+.omr-shell .omr-recognition-table { min-width: 640px; }
+.omr-shell .omr-recognition-table td { vertical-align: middle; }
+.omr-shell .omr-recognition-table td:last-child { white-space: nowrap; }
+.omr-shell .omr-recognition-table td:last-child .omr-action { min-height: 30px; padding: 5px 9px; margin: 2px; }
