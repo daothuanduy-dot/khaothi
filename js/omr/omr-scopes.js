@@ -1,6 +1,6 @@
-import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5a.3';
-import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5a.3';
-import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5a.3';
+import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5b';
+import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5b';
+import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5b';
 // Campaign workspace; admin-only. All persistent operations use scoped RPCs.
 export function mountScopes(root,inst,ctx){
  const q=s=>root.querySelector(s),panel=q('[data-scopes]'),list=q('[data-scope-list]'),detail=q('[data-scope-detail]'),notice=q('[data-scope-notice]');
@@ -17,7 +17,7 @@ export function mountScopes(root,inst,ctx){
  const createFields=q('.omr-create-fields'),createCatalog=q('[data-create-catalog]'),createName=q('[data-scope-name]').closest('.omr-scope-toolbar');
  const createPanel=el('div',undefined,'omr-create-panel');createFields.before(createPanel);const submitCreate=q('[data-scope-create]');submitCreate.textContent='Lưu đợt chấm';createPanel.append(el('h3','Tạo đợt chấm'),createFields,createName,createCatalog,submitCreate);const createToggle=btn('+ Tạo đợt chấm',()=>{createPanel.hidden=!createPanel.hidden;createToggle.setAttribute('aria-expanded',String(!createPanel.hidden));createToggle.textContent=createPanel.hidden?'+ Tạo đợt chấm':'Ẩn biểu mẫu tạo đợt'},true);createToggle.setAttribute('aria-expanded','false');createPanel.hidden=true;const actionBar=el('div',undefined,'omr-campaign-actions');createPanel.before(actionBar);actionBar.append(createToggle,listToggle);const listPanel=el('div',undefined,'omr-list-panel');listTools.before(listPanel);listPanel.append(el('h3','Danh sách đợt chấm'),listTools,list);listPanel.hidden=true;
  function setListOpen(v){listOpen=v;listPanel.hidden=!v;list.hidden=!v;listTools.hidden=!v;listToggle.textContent=v?'Ẩn danh sách đợt chấm':'Xem danh sách đợt chấm';listToggle.setAttribute('aria-expanded',String(v))}setListOpen(false);
- const viewNames={folder:'Đợt chấm',staff:'Phân công',layout:'Mẫu phiếu',file:'Đáp án',students:'Danh sách học sinh',scan:'Nhận dạng',plus:'Nhận dạng bổ sung',search:'Kiểm dò'};
+ const viewNames={folder:'Đợt chấm',staff:'Phân công',layout:'Mẫu phiếu',file:'Đáp án',students:'Danh sách học sinh',scan:'Nhận dạng',plus:'Nhận dạng bổ sung',search:'Kiểm dò',calc:'Chấm điểm'};
  function mayLeave(){return !busy&&(!(detail.querySelector('[data-g2-library]')?.hasUnsaved?.()||detail.querySelector('[data-omr-batch]')?.hasUnsaved?.())||window.confirm('Bản nháp chưa lưu. Rời màn hình và bỏ các thay đổi chưa lưu?'))}
  inst.canLeave=mayLeave;
  function setView(key){view=key;campaignControls.hidden=key!=='folder';q('[data-omr-crumb]').textContent=viewNames[key];for(const k of Object.keys(viewNames)){const t=q('[data-work='+k+']'),side=q('[data-side-work='+k+']');if(t)t.setAttribute('aria-pressed',String(k===key));if(side){side.setAttribute('aria-disabled','false');side.setAttribute('aria-pressed',String(k===key));}}}
@@ -89,7 +89,7 @@ export function mountScopes(root,inst,ctx){
   if(view!=='students'){const group=select([['','Chọn nhóm'],...groups.map(g=>[g.id,groupLabel(g,groups)])],groupId);group.onchange=()=>{if(!mayLeave()){group.value=groupId;return}groupId=group.value;draw(d)};fields.append(field('Nhóm chấm',group))}detail.append(fields);
   if(view==='students'){detail.append(roster(d,s));return}
   const g=groups.find(x=>x.id===groupId);if(!g&&view==='layout'){showStandaloneLibrary();return}if(!g){detail.append(el('p','Chưa có nhóm chấm. Về đợt chấm để thiết lập nhóm.','omr-empty'));return}
-  if(view==='scan'||view==='plus'||view==='search'){detail.append(batchPanel({campaign:d,scope:s,group:g,rpc,active,lock:managementLock,sessions:batchSessions,supplement:view==='plus',reviewMode:view==='search'}));return}
+  if(view==='scan'||view==='plus'||view==='search'||view==='calc'){detail.append(batchPanel({campaign:d,scope:s,group:g,rpc,active,lock:managementLock,sessions:batchSessions,supplement:view==='plus',reviewMode:view==='search',gradeMode:view==='calc',userId:inst.userId}));return}
   const lib=libraryPanel({campaign:d,scope:{...s,name:subjectLabel(s)},group:g,label:groupLabel(g,groups),rpc,active,lock:managementLock,kind:view==='layout'?'template':'answer'});detail.append(lib);lib.setKind(view==='layout'?'template':'answer');return;
  }
  const quick=el('div',undefined,'omr-view-heading');quick.append(el('p','Chọn môn và nhóm, sau đó mở chức năng cần sử dụng.'),btn('Xem danh sách học sinh',()=>{independentFilter='';navigate('students')}));detail.append(quick);

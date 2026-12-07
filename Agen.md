@@ -543,3 +543,17 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 - Chọn thư mục gốc và tự duyệt thư mục con; bỏ tệp không phải ảnh.
 - Nhận dạng tô mờ có điều kiện tương phản và phân cách rõ; giữ cảnh báo tô trùng. Dấu V xanh lớn viền trắng.
 - Kiểm dò riêng theo nhóm, sửa từng ô, lưu kết quả gốc và lịch sử trong phiên; chưa lưu CSDL, chưa mở quyền cán bộ hoặc chấm chính thức.
+
+
+### 2c.5a.4 — phiên cục bộ, kiểm dò và chấm thử
+- Lưu IndexedDB theo tài khoản/đợt/môn, từng ảnh và kết quả, cấu hình mẫu, lịch sử sửa và lần chấm; không ghi điểm khảo thí. Máy/trình duyệt hiện tại, không phải ranh giới bảo mật; chỉ quản trị viên trên máy tin cậy, một tab. Chọn lại thư mục để tiếp tục, bỏ qua ảnh đã lưu theo SHA-256.
+- Kiểm dò theo Desktop 0.1.19: nhấn ô trên ảnh, lọc ô nghi vấn/bỏ trống, bài trước/sau, lưu lịch sử và dữ liệu gốc. Dấu V thu nhỏ, giữ viền trắng.
+- Chấm thử theo đáp án đã lưu, kiểm tra thang điểm, số câu, SBD và mã đề; I/III sai, trống, nghi vấn = 0; II tính số ý đúng, điểm số chính xác đến 6 chữ số thập phân. Lần chấm lưu snapshot, cần chấm lại khi nguồn thay đổi. Chưa duyệt/đồng bộ, chưa kiểm thử quy mô 100.000 ảnh, chưa hỗ trợ che mã hóa hoặc nhiều thiết bị.
+- Tiến độ chấm lưu theo lô 100 bài, có dừng/tiếp tục đúng phiên khi nguồn và đáp án không đổi; lịch sử lần chấm, chi tiết từng bài. Kiểm dò mở riêng bài, lưu vị trí đã mở và lớp phủ nhận dạng ban đầu.
+
+### 2c.5b — G3B/G4B: lưu phiên và lưu vết tập trung (bản thử nghiệm quản trị)
+- Bản tích lũy từ 2c.5a.3, bao gồm phần kiểm dò trực tiếp trên ảnh và chấm thử của 2c.5a.4 chưa bàn giao. Nguồn sự thật của phiên mới: schema riêng `omr_work_private`, không dùng IndexedDB làm nơi lưu chính. Chỉ quản trị viên được gọi RPC; không cấp quyền trực tiếp cho người dùng. Không có cơ chế che mã hóa ở bản này.
+- Lưu ảnh nguyên gốc và SHA-256 cho bài nhận dạng thành công, kết quả nhận dạng, lớp phủ, mẫu/cấu trúc đề đã cố định, lượt tiếp nhận/bổ sung, vị trí kiểm dò theo tài khoản, điều chỉnh trước/sau, phiên đáp án/biểu điểm và các lô điểm thử. Lưu theo từng bài hoặc lô 100 kết quả điểm. Máy chủ xác nhận mới thông báo đã lưu. Khi lỗi lưu, dừng xử lý; mở lại để kiểm tra trạng thái, chọn lại thư mục và bỏ qua ảnh đã nhận dạng thành công. Không suy đoán đáp án từ tên ảnh/danh sách HS.
+- Nhật ký do máy chủ ghi `auth.uid()`, thời gian và revision; cập nhật kiểm dò kiểm tra revision; ảnh và kết quả gốc không ghi đè. Không xóa nhật ký trong giao diện. FK restrict bảo vệ đợt/môn/nhóm có dữ liệu; chức năng lưu trữ/thu hồi và chính sách thời hạn lưu chưa xây dựng. Không tự di chuyển phiên cũ trong RAM/IndexedDB.
+- SQL chỉ bổ sung schema riêng và RPC, không cập nhật bảng điểm khảo thí. Chấm chỉ là thử nghiệm, chưa duyệt/chưa đồng bộ. Kiểm dò/điểm thử do client tính, không coi là kết quả đã xác thực máy chủ.
+- Phân trang truy vấn metadata 50 bản ghi, ảnh tải theo yêu cầu. Bản thử nghiệm dùng bytea trong PostgreSQL, tối đa 20 MB/ảnh (giới hạn dung lượng HTTP thực tế phụ thuộc hạ tầng); chưa tối ưu quy mô 100.000 bài, chưa kiểm thử tải lớn. Một người quản trị thao tác trên một môn tại một thời điểm. Kiến trúc chính thức cần private object storage, hàng đợi/worker, phân trang server và kiểm soát đồng thời toàn phiên. SQL cần kiểm thử staging trước production.
