@@ -1,6 +1,6 @@
-import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5a';
-import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5a';
-import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5a';
+import {batchPanel} from './omr-batch.js?v=0.1.394-omr.2c.5a.1';
+import {libraryPanel} from './omr-library.js?v=0.1.394-omr.2c.5a.1';
+import {groupPanel,permissionPanel,managementFold} from './omr-management.js?v=0.1.394-omr.2c.5a.1';
 // Campaign workspace; admin-only. All persistent operations use scoped RPCs.
 export function mountScopes(root,inst,ctx){
  const q=s=>root.querySelector(s),panel=q('[data-scopes]'),list=q('[data-scope-list]'),detail=q('[data-scope-detail]'),notice=q('[data-scope-notice]');

@@ -527,3 +527,9 @@ Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu r
 - Hai menu Nhận dạng/Nhận dạng bổ sung dùng chung kết quả thử theo đợt và môn, lọc nhóm; cố định mẫu theo phiên bản trong mỗi nhóm.
 - Chỉ quản trị, đọc ảnh cục bộ, không lưu qua tải lại/đăng xuất, không ghi điểm. Kiểm tra SHA-256 trùng ảnh và SBD trùng, đối chiếu nhóm, vắng, ô nghi vấn; không tự ghi đè.
 - G3 chính thức cần lưu bền vững, phân quyền ảnh, kiểm dò và nhật ký; chưa kích hoạt chấm.
+
+
+### G3A.1
+- Mẫu phiếu là sức chứa, cấu trúc đề là số câu thực tế I/II/III lấy từ đáp án hoặc khai báo; cố định theo nhóm trong phiên.
+- Xem ảnh gốc/lưới theo yêu cầu; phân trang 100 kết quả, không giới hạn cứng số ảnh mỗi lượt.
+- Quy mô 100.000 bài/môn yêu cầu lưu trữ bền vững, hàng đợi worker, phân trang máy chủ; bản thử cục bộ chưa đạt nghiệm thu quy mô. Không ghi điểm.
