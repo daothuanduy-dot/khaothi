@@ -577,3 +577,16 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 - Xóa logic: bài chọn, bài cần kiểm dò, lượt, nhóm, toàn môn. Preview số lượng và phiên bản, xác nhận + lý do, audit trước/sau; giữ ảnh gốc, không ghi điểm khảo thí. Chỉ xóa khi đã lưu hết hàng đợi của môn (chưa hủy từng tác vụ pending).
 - Mã thế hệ theo môn chặn ghi từ phiên cũ. Không tự đổi thế hệ của hàng đợi. Nhận dạng lại ảnh lần xóa gần nhất của nhóm, lưu kết quả mới và bảo toàn lịch sử; cho phép chọn lại mẫu nếu nhóm không còn bài. Lần chấm cũ không còn hiệu lực khi nguồn thay đổi.
 - Chưa nghiệm thu SQL PostgreSQL, IndexedDB thực tế qua F5, giao diện tích hợp, hiệu năng 100.000 bài. Không dùng để chấm chính thức trước nghiệm thu.
+
+
+### 2c.5b.4 – Tối ưu ghi CSDL OMR
+- Lô tối đa 24 bản ghi, ngân sách 6 MiB ước lượng dữ liệu truyền; ảnh lớn hợp lệ được gửi riêng. Giữ nguyên ảnh gốc, epoch, ACK, kiểm tra quyền, audit và retry.
+- Tái sử dụng SHA-256 phía SQL; chỉ mục bản ghi phía trình duyệt; không đếm hàng đợi sau từng lô. Không thay đổi thuật toán nhận dạng hoặc điểm chính thức.
+- Vẫn lưu Base64 trong PostgreSQL; kho ảnh riêng tư là nhiệm vụ tiếp theo.
+
+
+## 2c.5b.5 — Nguồn ảnh ngoài PostgreSQL (thử nghiệm)
+- Google Drive của nhà trường là kho ảnh tập trung dài hạn; giai đoạn này chọn thư mục đồng bộ Google Drive for Desktop hoặc thư mục máy tính.
+- Ảnh mới không ghi vào PostgreSQL; lưu imageRef (kind, rootId, rootName, path, size), SHA-256 và kết quả nghiệp vụ; truy cập thư mục qua File System Access API, lưu handle trong IndexedDB theo tài khoản/đợt/môn. Khi mất quyền hoặc đổi máy phải liên kết lại, đối chiếu SHA-256 trước khi xem.
+- Bảo toàn ảnh CSDL cũ; nhận dạng lại có thể tham chiếu ảnh cũ thay vì nhân bản. Không xóa ảnh gốc. Hoàn tất hàng đợi 2c.5b.4 trước migration.
+- Giai đoạn tiếp: Drive API + lưu drive_file_id đã kiểm chứng; kho bài thi chung trắc nghiệm/tự luận; công bố bài làm theo học sinh/kỳ/khối, truy xuất qua Edge Function kiểm quyền, không chia sẻ công khai, lưu vết truy cập. Chưa triển khai cổng xem bài hoặc xác nhận đồng bộ Drive ở bản này.

@@ -1,0 +1,17 @@
+// Folder handles are private to this browser/account/scope. No absolute paths or image bytes in PostgreSQL.
+export function safePath(path){return typeof path==='string'&&path.length<=2048&&!path.includes('\\')&&!path.includes('\0')&&path.split('/').every(p=>p&&p!=='.'&&p!=='..');}
+export async function sha256(file){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');}
+export async function verifyImage(file,hash){if(!file.size||file.size>20*1024*1024||!hash||await sha256(file)!==hash)throw Error('Ảnh không khớp SHA-256 của bài thi. Không sử dụng ảnh này.');return file;}
+export function imageSources(namespace){
+ const memory=new Map();
+ async function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('omr-image-roots-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('roots');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+ async function store(id,handle){const d=await db();try{await new Promise((resolve,reject)=>{const t=d.transaction('roots','readwrite');t.objectStore('roots').put(handle,namespace+':'+id);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Không lưu được thư mục'));});}finally{d.close();}}
+ async function handleFor(id){const d=await db();try{return await new Promise((resolve,reject)=>{const r=d.transaction('roots').objectStore('roots').get(namespace+':'+id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{d.close();}}
+ async function fromHandle(handle,path){if(!safePath(path))throw Error('Đường dẫn ảnh không hợp lệ');const parts=path.split('/');let dir=handle;for(const p of parts.slice(0,-1))dir=await dir.getDirectoryHandle(p);return (await dir.getFileHandle(parts.at(-1))).getFile();}
+ async function pick(){if(!window.showDirectoryPicker)throw Error('Cần Chrome/Edge HTTPS để ghi nhớ thư mục.');return window.showDirectoryPicker({mode:'read'});}
+ async function select(kind){const handle=await pick(),id=crypto.randomUUID();await store(id,handle);const entries=[];async function walk(dir,prefix=''){for await(const [name,h] of dir.entries()){const path=prefix+name;if(!safePath(path))continue;if(h.kind==='directory')await walk(h,path+'/');else if(/\.(png|jpe?g|webp)$/i.test(name))entries.push({name,source:{kind,rootId:id,rootName:handle.name,path}});}}await walk(handle);return {name:handle.name,entries};}
+ function selectFiles(files,kind){const id=crypto.randomUUID(),map=new Map(),entries=[];for(const file of files){const path=(file.webkitRelativePath||file.name).split('/').slice(file.webkitRelativePath?1:0).join('/');if(!safePath(path)||!/\.(png|jpe?g|webp)$/i.test(file.name))continue;map.set(path,file);entries.push({name:file.name,source:{kind,rootId:id,rootName:file.webkitRelativePath?.split('/')[0]||'Thư mục',path}});}memory.set(id,map);return {name:entries[0]?.source.rootName||'Thư mục',entries};}
+ async function read(source){if(!source||!safePath(source.path))throw Error('Thiếu tham chiếu ảnh');const cached=memory.get(source.rootId)?.get(source.path);if(cached)return cached;const h=await handleFor(source.rootId);if(!h||await h.queryPermission({mode:'read'})!=='granted')throw Error('Cần liên kết lại thư mục ảnh gốc');return fromHandle(h,source.path);}
+ async function rebind(source,hash){const h=await pick();await verifyImage(await fromHandle(h,source.path),hash);await store(source.rootId,h);memory.delete(source.rootId);}
+ return {select,selectFiles,read,rebind};
+}
