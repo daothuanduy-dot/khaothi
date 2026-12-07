@@ -521,3 +521,9 @@ Nút Lưu bộ đáp án tại đầu và cuối khu vực; trạng thái lưu r
 ### OMR 2c.4i.5 – Bảng đáp án và biên bản đối soát
 - Hiển thị toàn bộ mã đề theo cột, câu theo hàng; sửa trực tiếp, cuộn nội bộ hai chiều, cố định tiêu đề và cột câu.
 - In biên bản đối soát từ nội dung hiện tại, ghi phạm vi, phiên bản và trạng thái lưu; chia nhóm tối đa 12 mã đề khi in A4 ngang, có chỗ ký. Không ghi dữ liệu hoặc điểm khi in.
+
+
+## G3A – 2c.5a: nhận dạng hàng loạt thử nghiệm
+- Hai menu Nhận dạng/Nhận dạng bổ sung dùng chung kết quả thử theo đợt và môn, lọc nhóm; cố định mẫu theo phiên bản trong mỗi nhóm.
+- Chỉ quản trị, đọc ảnh cục bộ, không lưu qua tải lại/đăng xuất, không ghi điểm. Kiểm tra SHA-256 trùng ảnh và SBD trùng, đối chiếu nhóm, vắng, ô nghi vấn; không tự ghi đè.
+- G3 chính thức cần lưu bền vững, phân quyền ảnh, kiểm dò và nhật ký; chưa kích hoạt chấm.
