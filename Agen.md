@@ -595,3 +595,7 @@ Nhận dạng thử: đo độ tương phản nền cục bộ, so sánh các ph
 ### 2c.5b.5.1 – Chuẩn hóa giao diện danh sách và kiểm dò
 - Bỏ cột Bộ đáp án trong danh sách nhận dạng/kiểm dò; giữ liên kết, thông tin ở chi tiết và nút chọn đáp án trong nhận dạng; ở danh sách kiểm dò chỉ hiện nút khi chưa gắn hoặc mã đề không phù hợp.
 - Checkbox OMR 16 × 16 CSS px, nhãn kiểm dò nằm ngang, giữ focus bàn phím. Không thay đổi dấu tích trên ảnh hoặc SQL.
+
+### 2c.5b.5.2 – Giao diện kiểm dò thu gọn
+- Mặc định chỉ hiển thị ô cần kiểm dò phần I/II, SBD, mã đề; có thể bỏ lọc để sửa mọi ô. Phần III một dòng/câu, hiển thị giá trị tổng hợp và các ô chữ số nhỏ; cập nhật tức thì khi chọn trên ảnh hoặc ô. Ký hiệu hiển thị - (trống), * (tô trùng), ? (nghi vấn khác); giữ giá trị nội bộ cũ và quy tắc lưu điểm.
+- Ưu tiên diện tích ảnh, nút toàn màn hình (Esc để thoát), giữ điều hướng và lưu kiểm dò. Không thay đổi SQL, nhận dạng, quyền, dữ liệu hoặc thuật toán chấm. Chưa xử lý sai lệch danh sách Địa lý.

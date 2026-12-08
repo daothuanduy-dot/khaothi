@@ -1,0 +1,46 @@
+{
+  "version": "v0.1.394-omr.2c.5b.5.2",
+  "base": "v0.1.394-omr.2c.5b.5.1",
+  "modified": [
+    {
+      "path": "Agen.md",
+      "sha256": "b6af4e0a0fd04f19007a5fbbca095abe80f990f9a7d248cb349079f1acb18cc5"
+    },
+    {
+      "path": "index.html",
+      "sha256": "15cb003fb38483c2671cf2756d51cd69e362d64b43f4901f33b309002858dc21"
+    },
+    {
+      "path": "js/app.js",
+      "sha256": "161a954a8f69f61f53b4c3a06db7fb32bb1be3483919e372a2d9e012013dd8fc"
+    },
+    {
+      "path": "js/module-loader.js",
+      "sha256": "d0b682633d64236956b43c918ce3cf06c0b670c351f17c2085cae8cbb9272788"
+    },
+    {
+      "path": "js/omr/omr-batch.js",
+      "sha256": "df7767d9ca9f63f51502c0ce79ca8a7535cf89e5042e3a413b9693e50505f840"
+    },
+    {
+      "path": "js/omr/omr-module.js",
+      "sha256": "6de716e2dd62841772de6010094f576723b49a000441c18b7843478505879283"
+    },
+    {
+      "path": "js/omr/omr-scopes.js",
+      "sha256": "7cb218a749d45cbe7b930b9717905cd5188bd9e932904cfd5c2e0799d76d7aa0"
+    },
+    {
+      "path": "css/omr.css",
+      "sha256": "04b591232f4c5476c89595279f37ddf5cc3c16547bad872c2fa4412ceb92a923"
+    }
+  ],
+  "unchanged_in_base_update": [
+    "js/omr/omr-grade.js",
+    "js/omr/omr-library.js",
+    "js/omr/omr-template-library.js"
+  ],
+  "added": [],
+  "sql": [],
+  "test": "Node syntax check passed for changed JavaScript; no browser or live database testing."
+}

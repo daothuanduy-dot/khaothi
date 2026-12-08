@@ -1,0 +1,1 @@
+Upload modified paths to repository root. Manifest and README are delivery metadata, not required on website. No SQL. Ctrl+F5. Test review, image click, right click, Part III, save, navigation, fullscreen. Rollback by restoring same paths from previous ZIP. Geography roster discrepancy not fixed in this release.
